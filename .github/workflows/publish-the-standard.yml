@@ -1,0 +1,45 @@
+name: Publish The Standard
+
+# Every Sunday: publishes the approved article from branch next-article.
+# 15:30 UTC = 19:30 Dubai; 15:45 UTC = backup run (does nothing if already published).
+on:
+  schedule:
+    - cron: '30 15 * * 0'
+    - cron: '45 15 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: publish-the-standard
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge next-article into main (fast-forward only)
+        run: |
+          if ! git ls-remote --exit-code --heads origin next-article >/dev/null; then
+            echo "No next-article branch - nothing to publish."; exit 0
+          fi
+          git fetch origin next-article
+          if [ -z "$(git log --oneline origin/main..origin/next-article)" ]; then
+            echo "next-article has nothing new - nothing to publish."; exit 0
+          fi
+          git merge --ff-only origin/next-article
+          python3 -c "import xml.dom.minidom as m; m.parse('sitemap.xml')"
+          git push origin main
+          git push origin --delete next-article
+          echo "PUBLISHED=1" >> "$GITHUB_ENV"
+
+      - name: Rebuild GitHub Pages
+        if: env.PUBLISHED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build is triggered by the push."
