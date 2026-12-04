@@ -165,21 +165,10 @@ section.block{padding:var(--section) var(--gutter)}
   .preloader{display:none}
 }
 
-/* Kurzory – 3 varianty na výber (?kurzor=1|2|3), len na počítači */
+/* Kurzor (Ján zvolil variant 3, 4. 12. 2026): tyrkysová bodka, nad odkazom sa zväčší na veľkosť monogramu JS (36 px) a ukáže krátky nápis */
 html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 .cur{position:fixed;left:0;top:0;z-index:200;pointer-events:none;border-radius:50%;will-change:transform}
-/* 1 · Bodka + krúžok (krúžok dobieha, nad odkazom sa zväčší) */
-.cur1-dot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--accent)}
-.cur1-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--accent);transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
-.cur1-ring.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(0,229,204,.12)}
-/* 2 · Inverzný kruh (prevracia farby pod sebou) */
-.cur2{width:22px;height:22px;margin:-11px 0 0 -11px;background:#fff;mix-blend-mode:difference;transition:width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),margin .35s cubic-bezier(.16,1,.3,1)}
-.cur2.big{width:84px;height:84px;margin:-42px 0 0 -42px}
-/* 3 · Krúžok s nápisom (nad odkazom ukáže, čo sa stane) */
-.cur3{display:grid;place-items:center;width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--accent);color:var(--on-accent);font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),margin .35s cubic-bezier(.16,1,.3,1)}
+.cur3{display:grid;place-items:center;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--accent);color:var(--on-accent);font:700 9px var(--sans);letter-spacing:.04em;text-transform:uppercase;transition:width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),margin .35s cubic-bezier(.16,1,.3,1)}
 .cur3 span{opacity:0;transition:opacity .2s}
-.cur3.big{width:86px;height:86px;margin:-43px 0 0 -43px}
+.cur3.big{width:36px;height:36px;margin:-18px 0 0 -18px;box-shadow:0 0 0 2px var(--bg)}
 .cur3.big span{opacity:1}
-.cur-pick{position:fixed;right:16px;bottom:16px;z-index:150;display:flex;gap:6px;background:rgba(17,17,20,.92);border:1px solid var(--line-strong);border-radius:999px;padding:6px}
-.cur-pick a{font:500 12px var(--sans);letter-spacing:.1em;padding:8px 12px;border-radius:999px;color:var(--soft)}
-.cur-pick a.on{background:var(--accent);color:var(--on-accent)}
