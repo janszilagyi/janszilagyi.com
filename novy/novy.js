@@ -53,6 +53,33 @@
   if (btn) btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
   nav.querySelectorAll('ul a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
 
+  // Tekutý efekt na fotke v úvode (ako Marcus Vane): pri prejdení kurzorom sa fotka „zavlní“
+  var disp = document.getElementById('liquid-disp'), turb = document.getElementById('liquid-turb');
+  var pimg = document.querySelector('.hero-portrait img');
+  if (disp && turb && pimg && !reduce && window.matchMedia('(hover: hover)').matches) {
+    var on = false, sc = 1, vs = 0, fq = 0.009, vf = 0, run = false;
+    var step = function () {
+      var ts = on ? 30 : 1, tf = on ? 0.022 : 0.009;
+      vs += (ts - sc) * 0.035; vs *= 0.8; sc += vs;      // pružina (tension ~140, friction ~13)
+      vf += (tf - fq) * 0.035; vf *= 0.8; fq += vf;
+      disp.setAttribute('scale', Math.max(1, sc).toFixed(2));
+      turb.setAttribute('baseFrequency', Math.max(0.001, fq).toFixed(4));
+      if (on || Math.abs(sc - 1) > 0.05 || Math.abs(vs) > 0.01) requestAnimationFrame(step); else run = false;
+    };
+    var kick = function () { if (!run) { run = true; requestAnimationFrame(step); } };
+    pimg.addEventListener('mouseenter', function () { on = true; kick(); });
+    pimg.addEventListener('mouseleave', function () { on = false; kick(); });
+  }
+
+  // Instagram: čiernobiele, pri prejdení kurzorom farebné; na mobile farba keď je fotka v strede obrazovky
+  var touch = !window.matchMedia('(hover: hover)').matches;
+  var colorize = function () {
+    if (!touch || !('IntersectionObserver' in window)) return;
+    var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('color', e.isIntersecting); }); }, { rootMargin: '-35% 0px -35% 0px' });
+    document.querySelectorAll('.ig-grid a').forEach(function (a) { cio.observe(a); });
+  };
+  colorize();
+
   // Instagram: živý feed z Behold (ak zlyhá, ostanú statické obrázky)
   var grid = document.querySelector('.ig-grid');
   if (grid && window.fetch) {
@@ -67,6 +94,7 @@
         img.alt = (p.prunedCaption || 'Instagram post by @jan_szilagyi').split('\n')[0].slice(0, 120);
         a.appendChild(img); grid.appendChild(a);
       });
+      colorize();
     }).catch(function () {});
   }
 })();
