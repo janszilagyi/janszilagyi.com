@@ -196,3 +196,24 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 @media (prefers-reduced-motion:reduce){.tl .timeline li .yr,.tl .timeline li>div{opacity:1!important;transform:none!important;color:var(--accent)}}
 
 .timeline li>div{align-self:center}
+
+/* Efekty fotky na skúšku (?efekt=1|2|3) – dočasný prepínač vpravo dole */
+.fx-pick{position:fixed;right:16px;bottom:16px;z-index:150;display:flex;gap:6px;background:rgba(17,17,20,.92);border:1px solid var(--line-strong);border-radius:999px;padding:6px}
+.fx-pick a{font:500 12px var(--sans);letter-spacing:.08em;padding:8px 12px;border-radius:999px;color:var(--soft)}
+.fx-pick a.on{background:var(--accent);color:var(--on-accent)}
+.revealed .hero-portrait img.fx,.hero-portrait img.fx{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;opacity:0;transform:none;filter:none;transition:opacity .4s}
+.fx1 .hero-portrait img.base,.fx2 .hero-portrait img.base,.fx3 .hero-portrait img.base{filter:none}
+/* 1 · Reflektor: fotka stmavne do čiernobielej, farba svieti len okolo kurzora */
+.fx1 .hero-portrait img.base{transition:filter .5s,opacity 1.2s,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.revealed.fx1.hov .hero-portrait img.base{filter:grayscale(1) brightness(.45)}
+.fx1 .hero-portrait img.fx.spot{-webkit-mask-image:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),#000 30%,transparent 72%);mask-image:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),#000 30%,transparent 72%)}
+.revealed.fx1.hov .hero-portrait img.fx.spot{opacity:1}
+/* 2 · Rozdvojenie farieb: tyrkysová a biela kópia sa rozídu podľa pohybu kurzora */
+.fx2 .hero-portrait img.fx{mix-blend-mode:screen;transition:opacity .3s,transform .25s cubic-bezier(.16,1,.3,1)}
+.fx2 .hero-portrait img.fx.c1{filter:grayscale(1) sepia(1) hue-rotate(125deg) saturate(6) brightness(.9)}
+.fx2 .hero-portrait img.fx.c2{filter:grayscale(1) brightness(1.1)}
+.revealed.fx2.hov .hero-portrait img.fx{opacity:.55}
+/* 3 · 3D náklon: fotka sa nakláňa za kurzorom, tyrkysový lem svetla */
+.fx3 .hero-portrait{perspective:1100px}
+.fx3 .hero-portrait img.base{transition:transform .5s cubic-bezier(.16,1,.3,1),filter .5s,opacity 1.2s}
+.revealed.fx3.hov .hero-portrait img.base{filter:drop-shadow(0 0 28px rgba(0,229,204,.38))}

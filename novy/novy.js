@@ -69,10 +69,46 @@
   if (btn) btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
   nav.querySelectorAll('ul a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
 
+  // Efekty fotky na skúšku: ?efekt=0 (tekutý) | 1 reflektor | 2 rozdvojenie | 3 3D náklon
+  var fxv = (location.search.match(/efekt=(\d)/) || [])[1] || '0';
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var fp = document.createElement('div'); fp.className = 'fx-pick';
+    [['0', 'Tekutý'], ['1', 'Efekt 1'], ['2', 'Efekt 2'], ['3', 'Efekt 3']].forEach(function (o) {
+      var a = document.createElement('a'); a.href = '?efekt=' + o[0]; a.textContent = o[1]; if (fxv === o[0]) a.className = 'on'; fp.appendChild(a);
+    });
+    document.body.appendChild(fp);
+  }
+  var ph = document.querySelector('.hero-portrait'), pimg0 = ph && ph.querySelector('img');
+  if (pimg0 && fxv !== '0' && !reduce && window.matchMedia('(hover: hover)').matches) {
+    pimg0.classList.add('base');
+    body.classList.add('fx' + fxv);
+    var addCopy = function (c) { var i = document.createElement('img'); i.className = 'fx ' + c; i.src = pimg0.src; i.alt = ''; ph.appendChild(i); return i; };
+    var copies = fxv === '1' ? [addCopy('spot')] : fxv === '2' ? [addCopy('c1'), addCopy('c2')] : [];
+    var lastX = null, lastY = null;
+    pimg0.addEventListener('mouseenter', function () { body.classList.add('hov'); });
+    pimg0.addEventListener('mouseleave', function () {
+      body.classList.remove('hov'); lastX = lastY = null;
+      if (fxv === '3') pimg0.style.transform = '';
+      copies.forEach(function (c) { c.style.transform = ''; });
+    });
+    pimg0.addEventListener('mousemove', function (e) {
+      var r = pimg0.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (fxv === '1') { ph.style.setProperty('--mx', (x * 100) + '%'); ph.style.setProperty('--my', (y * 100) + '%'); }
+      if (fxv === '2') {
+        var dx = lastX === null ? 0 : e.clientX - lastX, dy = lastY === null ? 0 : e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        var ox = Math.max(-18, Math.min(18, dx * 1.6)) + (x - .5) * 14, oy = Math.max(-10, Math.min(10, dy * 1.2));
+        copies[0].style.transform = 'translate(' + ox + 'px,' + oy + 'px)';
+        copies[1].style.transform = 'translate(' + (-ox) + 'px,' + (-oy) + 'px)';
+      }
+      if (fxv === '3') pimg0.style.transform = 'rotateY(' + ((x - .5) * 16) + 'deg) rotateX(' + ((.5 - y) * 10) + 'deg) scale(1.03)';
+    });
+  }
+
   // Tekutý efekt na fotke v úvode (ako Marcus Vane): pri prejdení kurzorom sa fotka „zavlní“
   var disp = document.getElementById('liquid-disp'), turb = document.getElementById('liquid-turb');
   var pimg = document.querySelector('.hero-portrait img');
-  if (disp && turb && pimg && !reduce && window.matchMedia('(hover: hover)').matches) {
+  if (disp && turb && pimg && fxv === '0' && !reduce && window.matchMedia('(hover: hover)').matches) {
     var on = false, sc = 1, vs = 0, fq = 0.009, vf = 0, run = false;
     var step = function () {
       var ts = on ? 30 : 1, tf = on ? 0.022 : 0.009;
