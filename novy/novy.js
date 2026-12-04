@@ -14,7 +14,6 @@
     });
   });
   document.querySelectorAll('.hero-roles i').forEach(function (el, i) { el.style.transitionDelay = (0.2 + i * 0.08) + 's'; });
-  var desc = document.querySelector('.hero-desc'); if (desc) desc.style.transitionDelay = '.4s';
   var cue = document.querySelector('.hero-cue'); if (cue) cue.style.transitionDelay = '.9s';
 
   // Bodka na konci vety v nadpisoch vždy tyrkysová (aj pri nových článkoch)
