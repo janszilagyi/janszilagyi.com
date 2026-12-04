@@ -177,3 +177,20 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 .ig-card{margin-top:22px;text-align:center}
 .ig-card p{margin:0 auto}
 .ig-card h3{margin-top:0}
+
+/* Časová os v štýle Kimi: čiara sa pri scrolle plní, aktuálny rok svieti, ostatné stlmené */
+@media (min-width:1000px){.story-grid>.rv:first-child{position:sticky;top:110px;align-self:start}}
+.tl{position:relative;padding-left:34px}
+.tl-rail{position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl-fill{position:absolute;left:0;top:0;width:100%;height:0;background:var(--accent);box-shadow:0 0 12px rgba(0,229,204,.45)}
+.tl .timeline li{position:relative;opacity:.32;transform:translateX(18px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1)}
+.tl .timeline li.on{opacity:1;transform:none}
+.tl .timeline li.past{opacity:.6;transform:none}
+.tl-dot{position:absolute;left:-34px;top:36px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line-strong);transition:background .4s,border-color .4s,transform .4s}
+.tl .timeline li.on .tl-dot,.tl .timeline li.past .tl-dot{background:var(--accent);border-color:var(--accent)}
+.tl .timeline li.on .tl-dot{transform:scale(1.35)}
+.tl .timeline li .yr{transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.tl .timeline li.on .yr{transform:scale(1.12);transform-origin:left center}
+.tl-photo{display:block;width:min(260px,70%);aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-top:16px;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .7s,transform .8s cubic-bezier(.16,1,.3,1)}
+.tl .timeline li.on .tl-photo,.tl .timeline li.past .tl-photo{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.tl .timeline li,.tl-photo{opacity:1!important;transform:none!important}}

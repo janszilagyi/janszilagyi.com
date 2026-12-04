@@ -114,6 +114,22 @@
     requestAnimationFrame(loop);
   }
 
+  // Časová os (Kimi): čiara sa plní podľa scrollu, rok v strede obrazovky sa rozsvieti
+  var tl = document.getElementById('timeline');
+  if (tl) {
+    var fill = tl.querySelector('.tl-fill'), lis = tl.querySelectorAll('.timeline li');
+    var upd = function () {
+      var r = tl.getBoundingClientRect(), mid = innerHeight * 0.55;
+      var p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+      fill.style.height = (p * 100) + '%';
+      var act = -1;
+      lis.forEach(function (li, i) { var lr = li.getBoundingClientRect(); if (lr.top + 40 < mid) act = i; });
+      lis.forEach(function (li, i) { li.classList.toggle('on', i === act); li.classList.toggle('past', i < act); });
+    };
+    if (reduce) lis.forEach(function (li) { li.classList.add('on'); });
+    else { addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); }
+  }
+
   // Instagram: čiernobiele, pri prejdení kurzorom farebné; na mobile farba keď je fotka v strede obrazovky
   var touch = !window.matchMedia('(hover: hover)').matches;
   var colorize = function () {
