@@ -176,4 +176,4 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 /* Instagram profil – karta na celú šírku pod fotkami */
 .ig-card{margin-top:22px;text-align:center}
 .ig-card p{margin:0 auto}
-.ig-card h3{text-transform:none}
+.ig-card h3{margin-top:0}
