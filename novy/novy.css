@@ -148,11 +148,12 @@ section.block{padding:var(--section) var(--gutter)}
 .ig-grid a:hover img,.ig-grid a.color img{transform:scale(1.06);filter:none}
 
 /* Contact footer */
-.contact{padding:var(--section) var(--gutter) 40px;border-top:1px solid var(--line)}
+.contact{padding:var(--section) var(--gutter);border-top:1px solid var(--line)}
 .contact .h-mega{font-size:clamp(64px,11vw,190px);line-height:.88;margin-top:24px}
 .contact .h-mega .accent{display:block}
 .contact .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:var(--section);padding-top:26px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.site-foot{padding:0 var(--gutter) 40px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:26px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .foot a:hover{color:var(--accent)}
 
 /* Reveal on scroll */
