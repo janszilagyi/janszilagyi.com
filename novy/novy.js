@@ -69,77 +69,28 @@
   if (btn) btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
   nav.querySelectorAll('ul a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
 
-  // Efekty fotky na skúšku: ?efekt=0 (tekutý) | 1 reflektor | 2 rozdvojenie | 3 3D náklon
-  var fxv = (location.search.match(/efekt=(\d)/) || [])[1] || '0';
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var fp = document.createElement('div'); fp.className = 'fx-pick';
-    [['0', 'Tekutý'], ['1', 'Efekt 1'], ['2', 'Efekt 2'], ['3', 'Efekt 3']].forEach(function (o) {
-      var a = document.createElement('a'); a.href = '?efekt=' + o[0]; a.textContent = o[1]; if (fxv === o[0]) a.className = 'on'; fp.appendChild(a);
-    });
-    document.body.appendChild(fp);
-  }
+  // Efekt fotky v úvode (Ján zvolil 4. 12. 2026): 3D náklon za kurzorom + tyrkysový lem svetla
   var ph = document.querySelector('.hero-portrait'), pimg0 = ph && ph.querySelector('img');
-  if (pimg0 && fxv !== '0' && !reduce && window.matchMedia('(hover: hover)').matches) {
-    pimg0.classList.add('base');
-    body.classList.add('fx' + fxv);
-    var addCopy = function (c) { var i = document.createElement('img'); i.className = 'fx ' + c; i.src = pimg0.src; i.alt = ''; ph.appendChild(i); return i; };
-    var copies = fxv === '1' ? [addCopy('spot')] : fxv === '2' ? [addCopy('c1'), addCopy('c2')] : [];
-    var lastX = null, lastY = null;
+  if (pimg0 && !reduce && window.matchMedia('(hover: hover)').matches) {
+    pimg0.classList.add('base'); body.classList.add('fx3');
     pimg0.addEventListener('mouseenter', function () { body.classList.add('hov'); });
-    pimg0.addEventListener('mouseleave', function () {
-      body.classList.remove('hov'); lastX = lastY = null;
-      if (fxv === '3') pimg0.style.transform = '';
-      copies.forEach(function (c) { c.style.transform = ''; });
-    });
+    pimg0.addEventListener('mouseleave', function () { body.classList.remove('hov'); pimg0.style.transform = ''; });
     pimg0.addEventListener('mousemove', function (e) {
       var r = pimg0.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      if (fxv === '1') { ph.style.setProperty('--mx', (x * 100) + '%'); ph.style.setProperty('--my', (y * 100) + '%'); }
-      if (fxv === '2') {
-        var dx = lastX === null ? 0 : e.clientX - lastX, dy = lastY === null ? 0 : e.clientY - lastY;
-        lastX = e.clientX; lastY = e.clientY;
-        var ox = Math.max(-18, Math.min(18, dx * 1.6)) + (x - .5) * 14, oy = Math.max(-10, Math.min(10, dy * 1.2));
-        copies[0].style.transform = 'translate(' + ox + 'px,' + oy + 'px)';
-        copies[1].style.transform = 'translate(' + (-ox) + 'px,' + (-oy) + 'px)';
-      }
-      if (fxv === '3') pimg0.style.transform = 'rotateY(' + ((x - .5) * 16) + 'deg) rotateX(' + ((.5 - y) * 10) + 'deg) scale(1.03)';
+      pimg0.style.transform = 'rotateY(' + ((x - .5) * 16) + 'deg) rotateX(' + ((.5 - y) * 10) + 'deg) scale(1.03)';
     });
   }
 
-  // Tekutý efekt na fotke v úvode (ako Marcus Vane): pri prejdení kurzorom sa fotka „zavlní“
-  var disp = document.getElementById('liquid-disp'), turb = document.getElementById('liquid-turb');
-  var pimg = document.querySelector('.hero-portrait img');
-  if (disp && turb && pimg && fxv === '0' && !reduce && window.matchMedia('(hover: hover)').matches) {
-    var on = false, sc = 1, vs = 0, fq = 0.009, vf = 0, run = false;
-    var step = function () {
-      var ts = on ? 30 : 1, tf = on ? 0.022 : 0.009;
-      vs += (ts - sc) * 0.035; vs *= 0.8; sc += vs;      // pružina (tension ~140, friction ~13)
-      vf += (tf - fq) * 0.035; vf *= 0.8; fq += vf;
-      disp.setAttribute('scale', Math.max(1, sc).toFixed(2));
-      turb.setAttribute('baseFrequency', Math.max(0.001, fq).toFixed(4));
-      if (on || Math.abs(sc - 1) > 0.05 || Math.abs(vs) > 0.01) requestAnimationFrame(step); else run = false;
-    };
-    var kick = function () { if (!run) { run = true; requestAnimationFrame(step); } };
-    pimg.addEventListener('mouseenter', function () { on = true; kick(); });
-    pimg.addEventListener('mouseleave', function () { on = false; kick(); });
-  }
-
-  // Kurzor (variant 3): tyrkysová bodka, nad odkazom sa zväčší na veľkosť monogramu JS a ukáže krátky nápis
+  // Kurzor: tyrkysová bodka, nad odkazom a fotkou sa zmení na monogram JS (ako vľavo hore)
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
     document.documentElement.classList.add('cur-on');
-    var cur = document.createElement('div'); cur.className = 'cur cur3'; cur.innerHTML = '<span></span>'; document.body.appendChild(cur);
-    var lbl = cur.querySelector('span'), mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    var cur = document.createElement('div'); cur.className = 'cur cur3'; cur.innerHTML = '<span>JS</span>'; document.body.appendChild(cur);
+    var mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
     addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
-    var label = function (t) {
-      if (t.closest('.hero-portrait img')) return 'Hi';
-      var a = t.closest('a, button'); if (!a) return '';
-      var h = a.getAttribute('href') || '';
-      if (h.indexOf('wa.me') > -1) return 'Chat';
-      if (h.indexOf('instagram') > -1) return 'IG';
-      if (h.indexOf('mailto:') === 0) return 'Mail';
-      if (a.classList.contains('card')) return 'Open';
-      return 'Go';
-    };
-    document.addEventListener('mouseover', function (e) { var t = label(e.target); cur.classList.toggle('big', !!t); if (t) lbl.textContent = t; });
+    document.addEventListener('mouseover', function (e) {
+      var t = e.target.closest && e.target.closest('a, button, .hero-portrait img');
+      cur.classList.toggle('big', !!t);
+    });
     document.addEventListener('mouseleave', function () { cur.style.opacity = 0; });
     document.addEventListener('mouseenter', function () { cur.style.opacity = 1; });
     var loop = function () {
