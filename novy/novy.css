@@ -194,3 +194,5 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 .tl .timeline li.on>div,.tl .timeline li.past>div{opacity:1;transform:none}
 .tl .timeline li.past>div{opacity:.6}
 @media (prefers-reduced-motion:reduce){.tl .timeline li .yr,.tl .timeline li>div{opacity:1!important;transform:none!important;color:var(--accent)}}
+
+.timeline li>div{align-self:center}
