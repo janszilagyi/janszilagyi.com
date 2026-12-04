@@ -172,3 +172,8 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 .cur3 span{opacity:0;transition:opacity .2s}
 .cur3.big{width:36px;height:36px;margin:-18px 0 0 -18px;box-shadow:0 0 0 2px var(--bg)}
 .cur3.big span{opacity:1}
+
+/* Instagram profil – karta na celú šírku pod fotkami */
+.ig-card{margin-top:22px;text-align:center}
+.ig-card p{margin:0 auto}
+.ig-card h3{text-transform:none}
