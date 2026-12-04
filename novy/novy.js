@@ -87,6 +87,50 @@
     pimg.addEventListener('mouseleave', function () { on = false; kick(); });
   }
 
+  // Kurzor – 3 varianty na výber cez ?kurzor=1|2|3 (dočasný prepínač vpravo dole, kým Ján nevyberie)
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var cv = (location.search.match(/kurzor=(\d)/) || [])[1];
+  if (finePointer) {
+    var pick = document.createElement('div'); pick.className = 'cur-pick';
+    ['0', '1', '2', '3'].forEach(function (k) {
+      var a = document.createElement('a'); a.href = '?kurzor=' + k; a.textContent = k === '0' ? 'Bez' : 'Kurzor ' + k;
+      if ((cv || '0') === k) a.className = 'on'; pick.appendChild(a);
+    });
+    document.body.appendChild(pick);
+  }
+  if (finePointer && cv && cv !== '0' && !reduce) {
+    document.documentElement.classList.add('cur-on');
+    var mk = function (c, html) { var d = document.createElement('div'); d.className = 'cur ' + c; if (html) d.innerHTML = html; document.body.appendChild(d); return d; };
+    var mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, els = [];
+    if (cv === '1') els = [mk('cur1-ring'), mk('cur1-dot')];
+    else if (cv === '2') els = [mk('cur2')];
+    else els = [mk('cur3', '<span>View</span>')];
+    var lbl = cv === '3' ? els[0].querySelector('span') : null;
+    addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+    var label = function (t) {
+      if (t.closest('.hero-portrait img')) return 'Hi';
+      var a = t.closest('a, button'); if (!a) return '';
+      var h = a.getAttribute('href') || '';
+      if (h.indexOf('wa.me') > -1) return 'Chat';
+      if (h.indexOf('instagram') > -1) return 'Follow';
+      if (h.indexOf('mailto:') === 0) return 'Mail';
+      if (a.classList.contains('card')) return 'Open';
+      return 'Go';
+    };
+    document.addEventListener('mouseover', function (e) {
+      var t = label(e.target), big = !!t;
+      els[0].classList.toggle('big', big);
+      if (lbl && t) lbl.textContent = t;
+    });
+    var loop = function () {
+      rx += (mx - rx) * (cv === '1' ? 0.16 : 0.24); ry += (my - ry) * (cv === '1' ? 0.16 : 0.24);
+      els[0].style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+      if (els[1]) els[1].style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
   // Instagram: čiernobiele, pri prejdení kurzorom farebné; na mobile farba keď je fotka v strede obrazovky
   var touch = !window.matchMedia('(hover: hover)').matches;
   var colorize = function () {

@@ -6,7 +6,7 @@
   --display:'Anton',Impact,'Arial Narrow',sans-serif;
   --sans:'Inter',system-ui,-apple-system,sans-serif;
   --gutter:clamp(16px,2.6vw,40px);
-  --section:clamp(88px,10vw,150px);
+  --section:clamp(52px,5.5vw,88px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);scroll-behavior:smooth}
@@ -103,7 +103,7 @@ section.block{padding:var(--section) var(--gutter)}
 .timeline p{color:var(--muted);margin-top:6px;max-width:44ch}
 
 /* Impact stats */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);margin-top:60px;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);margin-top:44px;border-top:1px solid var(--line)}
 @media (min-width:1000px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{padding:34px 22px 34px 0;border-bottom:1px solid var(--line)}
 .stat .v{font-size:clamp(64px,8vw,132px);line-height:.85}
@@ -111,7 +111,7 @@ section.block{padding:var(--section) var(--gutter)}
 .stat .l{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:14px}
 
 /* Results list */
-.results{list-style:none;margin-top:56px}
+.results{list-style:none;margin-top:40px}
 .results li{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:baseline;border-top:1px solid var(--line);padding:22px 0;transition:padding .3s}
 .results li:last-child{border-bottom:1px solid var(--line)}
 .results li:hover{padding-left:10px}
@@ -122,7 +122,7 @@ section.block{padding:var(--section) var(--gutter)}
 .results .uae{color:var(--accent)}
 
 /* Method */
-.pillars{list-style:none;display:grid;grid-template-columns:1fr;margin-top:56px}
+.pillars{list-style:none;display:grid;grid-template-columns:1fr;margin-top:40px}
 @media (min-width:1000px){.pillars{grid-template-columns:repeat(3,1fr);gap:var(--gutter)}}
 .pillars li{border-top:1px solid var(--line);padding:30px 0}
 .pillars .n{font-size:15px;font-weight:600;color:var(--accent)}
@@ -130,7 +130,7 @@ section.block{padding:var(--section) var(--gutter)}
 .pillars p{color:var(--muted);margin-top:14px;max-width:36ch}
 
 /* Cards (The Standard, Programs) */
-.cards{display:grid;grid-template-columns:1fr;gap:22px;margin-top:56px}
+.cards{display:grid;grid-template-columns:1fr;gap:22px;margin-top:40px}
 @media (min-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
 .card{position:relative;display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px;transition:border-color .3s,transform .3s}
 .card:hover{border-color:var(--accent);transform:translateY(-3px)}
@@ -141,10 +141,10 @@ section.block{padding:var(--section) var(--gutter)}
 .card.feature{grid-column:1/-1;background:linear-gradient(135deg,rgba(0,229,204,.12),rgba(0,229,204,0) 60%),var(--surface)}
 
 /* Instagram */
-.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:48px}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:36px}
 @media (min-width:1000px){.ig-grid{grid-template-columns:repeat(6,1fr)}}
 .ig-grid a{position:relative;aspect-ratio:1;overflow:hidden;border-radius:8px;background:var(--surface)}
-.ig-grid img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1),filter .7s;filter:grayscale(1) brightness(.78) contrast(1.05)}
+.ig-grid img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1),filter .7s;filter:grayscale(1) brightness(.5) contrast(1.1)}
 .ig-grid a:hover img,.ig-grid a.color img{transform:scale(1.06);filter:none}
 
 /* Contact footer */
@@ -164,3 +164,22 @@ section.block{padding:var(--section) var(--gutter)}
   .marquee-track{animation:none}
   .preloader{display:none}
 }
+
+/* Kurzory – 3 varianty na výber (?kurzor=1|2|3), len na počítači */
+html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
+.cur{position:fixed;left:0;top:0;z-index:200;pointer-events:none;border-radius:50%;will-change:transform}
+/* 1 · Bodka + krúžok (krúžok dobieha, nad odkazom sa zväčší) */
+.cur1-dot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--accent)}
+.cur1-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--accent);transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+.cur1-ring.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(0,229,204,.12)}
+/* 2 · Inverzný kruh (prevracia farby pod sebou) */
+.cur2{width:22px;height:22px;margin:-11px 0 0 -11px;background:#fff;mix-blend-mode:difference;transition:width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),margin .35s cubic-bezier(.16,1,.3,1)}
+.cur2.big{width:84px;height:84px;margin:-42px 0 0 -42px}
+/* 3 · Krúžok s nápisom (nad odkazom ukáže, čo sa stane) */
+.cur3{display:grid;place-items:center;width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--accent);color:var(--on-accent);font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),margin .35s cubic-bezier(.16,1,.3,1)}
+.cur3 span{opacity:0;transition:opacity .2s}
+.cur3.big{width:86px;height:86px;margin:-43px 0 0 -43px}
+.cur3.big span{opacity:1}
+.cur-pick{position:fixed;right:16px;bottom:16px;z-index:150;display:flex;gap:6px;background:rgba(17,17,20,.92);border:1px solid var(--line-strong);border-radius:999px;padding:6px}
+.cur-pick a{font:500 12px var(--sans);letter-spacing:.1em;padding:8px 12px;border-radius:999px;color:var(--soft)}
+.cur-pick a.on{background:var(--accent);color:var(--on-accent)}
