@@ -17,6 +17,22 @@
   var desc = document.querySelector('.hero-desc'); if (desc) desc.style.transitionDelay = '.4s';
   var cue = document.querySelector('.hero-cue'); if (cue) cue.style.transitionDelay = '.9s';
 
+  // Bodka na konci vety v nadpisoch vždy tyrkysová (aj pri nových článkoch)
+  document.querySelectorAll('.display, .card h3').forEach(function (el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, nodes = [];
+    while ((n = w.nextNode())) if (n.nodeValue.indexOf('.') > -1 && !n.parentElement.closest('.accent')) nodes.push(n);
+    nodes.forEach(function (t) {
+      var parts = t.nodeValue.split(/(\.)(?=\s|$)/);
+      if (parts.length < 2) return;
+      var f = document.createDocumentFragment();
+      parts.forEach(function (p) {
+        if (p === '.') { var d = document.createElement('span'); d.className = 'accent'; d.textContent = '.'; f.appendChild(d); }
+        else if (p) f.appendChild(document.createTextNode(p));
+      });
+      t.parentNode.replaceChild(f, t);
+    });
+  });
+
   function reveal() { body.classList.remove('loading'); body.classList.add('revealed'); }
 
   // Preloader: počítadlo 0 → 100 %, potom sa stiahne hore
