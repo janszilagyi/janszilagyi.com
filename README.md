@@ -19,3 +19,4 @@ Pôvodný web je navždy uložený aj v GitHube: vetva archiv-pred-redizajnom-20
 
 ## Kde je čo
 - Táto vetva `making-of` v GitHube je trvalá záloha materiálov (web z nej nebeží). Šablóna GetLayers tu nie je (licencia) – je na Macu v Stiahnuté/MAKING-OF/00_PROCES.
+- 4. 12. 2026 18:01 – návrh v1 nového webu na janszilagyi.com/novy/ (Marcus Vane štýl, tyrkysová, Anton + Inter, výrez portrétu); zábery v 02_NOVY_WEB/v1-2026-12-04.
