@@ -9,11 +9,11 @@
     Array.prototype.forEach.call(t, function (c, i) {
       var s = document.createElement('span');
       s.className = 'ch'; s.textContent = c;
-      s.style.transitionDelay = (0.9 + li * 0.24 + i * 0.052) + 's'; // 5. 12. (Ján): najprv fotka, potom sa za ňou poskladá meno
+      s.style.transitionDelay = (0.75 + li * 0.24 + i * 0.035) + 's'; // 5. 12. (Ján): najprv fotka, potom sa za ňou poskladá meno
       el.appendChild(s);
     });
   });
-  document.querySelectorAll('.hero-roles i').forEach(function (el, i) { el.style.transitionDelay = (1.0 + i * 0.08) + 's'; });
+  document.querySelectorAll('.hero-roles i').forEach(function (el, i) { el.style.transitionDelay = (0.85 + i * 0.06) + 's'; });
   var cue = document.querySelector('.hero-cue'); if (cue) cue.style.transitionDelay = '.9s';
 
   // Bodka na konci vety v nadpisoch vždy tyrkysová (aj pri nových článkoch)
@@ -38,6 +38,7 @@
     setTimeout(function () {
       document.querySelectorAll('.hero-roles i').forEach(function (el) { el.style.transitionDelay = '0s'; });
       document.querySelectorAll('.hero-roles').forEach(function (el) { el.classList.add('ready'); });
+      document.body.classList.add('settled');
     }, 2600);
   }
 
@@ -51,7 +52,12 @@
       var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
       n.textContent = Math.round(e * 100);
       if (p < 1) return requestAnimationFrame(tick);
-      setTimeout(function () { pl.classList.add('done'); setTimeout(reveal, 250); setTimeout(function () { pl.remove(); }, 1100); }, 180);
+      setTimeout(function () {
+        // 5. 12. 2026 (Ján – plynulosť): fotku najprv dekódovať, preloader odstrániť až po skončení všetkých animácií
+        var go = function () { pl.classList.add('done'); setTimeout(reveal, 250); setTimeout(function () { pl.remove(); }, 3600); };
+        var im = document.getElementById('hero-img');
+        if (im && im.decode) { im.decode().then(go, go); } else { go(); }
+      }, 180);
     };
     requestAnimationFrame(tick);
   }
