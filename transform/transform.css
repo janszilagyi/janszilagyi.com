@@ -15,7 +15,7 @@ a{color:inherit}
 .label{display:inline-block;font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:500;text-decoration:none}
 
 /* Horná lišta */
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0 8px;border-bottom:1px solid var(--line)}
 .topbar .home{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:20px;text-decoration:none}
 .topbar .home:hover{color:var(--accent)}
 
