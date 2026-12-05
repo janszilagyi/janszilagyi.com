@@ -215,3 +215,9 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 /* Úvod: tituly vpravo rovnakým písmom ako role vľavo */
 .hero-titles{text-align:right}
 
+
+/* Klik na fotku → Work with me (Ján, 5. 12. 2026); pri kurzore malý nápis */
+.hero-link{display:block;width:100%;height:100%;position:relative}
+.hero-hint{position:absolute;left:66%;top:44%;padding:9px 16px;border:1px solid var(--accent);border-radius:999px;background:rgba(11,11,12,.78);font:500 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff;white-space:nowrap;opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .35s;pointer-events:none}
+.hov .hero-hint{opacity:1;transform:none}
+@media (hover:none){.hero-hint{display:none}}
