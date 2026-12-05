@@ -9,11 +9,11 @@
     Array.prototype.forEach.call(t, function (c, i) {
       var s = document.createElement('span');
       s.className = 'ch'; s.textContent = c;
-      s.style.transitionDelay = (li * 0.24 + i * 0.052) + 's';
+      s.style.transitionDelay = (0.9 + li * 0.24 + i * 0.052) + 's'; // 5. 12. (Ján): najprv fotka, potom sa za ňou poskladá meno
       el.appendChild(s);
     });
   });
-  document.querySelectorAll('.hero-roles i').forEach(function (el, i) { el.style.transitionDelay = (0.2 + i * 0.08) + 's'; });
+  document.querySelectorAll('.hero-roles i').forEach(function (el, i) { el.style.transitionDelay = (1.0 + i * 0.08) + 's'; });
   var cue = document.querySelector('.hero-cue'); if (cue) cue.style.transitionDelay = '.9s';
 
   // Bodka na konci vety v nadpisoch vždy tyrkysová (aj pri nových článkoch)
@@ -38,7 +38,7 @@
     setTimeout(function () {
       document.querySelectorAll('.hero-roles i').forEach(function (el) { el.style.transitionDelay = '0s'; });
       document.querySelectorAll('.hero-roles').forEach(function (el) { el.classList.add('ready'); });
-    }, 1800);
+    }, 2600);
   }
 
   // Preloader: počítadlo 0 → 100 %, potom sa stiahne hore
