@@ -267,3 +267,8 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 .card.soon .meta,.card.soon .go{color:#B9BDC1}
 .card.soon .go{border-bottom-color:#3a3d41}
 .card.soon p{opacity:.45;filter:blur(2.5px)}
+/* 5. 12. 2026 (Ján): Work with me – tri rovnako veľké karty pod sebou na celú šírku, texty v strede; poradie Online → 1:1 → TRANSFORM */
+.programs-stack{grid-template-columns:1fr!important}
+.programs-stack .card{grid-column:1/-1;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(240px,22vw,300px)}
+.programs-stack .card p{margin-left:auto;margin-right:auto}
+.programs-stack .card.feature:not(.soon){background:var(--surface)}
