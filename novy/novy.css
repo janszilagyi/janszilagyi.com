@@ -272,3 +272,5 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 .programs-stack .card{grid-column:1/-1;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(240px,22vw,300px)}
 .programs-stack .card p{margin-left:auto;margin-right:auto}
 .programs-stack .card.feature:not(.soon){background:var(--surface)}
+/* 5. 12. 2026 (Alexa kolo 9 + Ján): všetky karty v stĺpci rovnako vysoké aj na mobile; The Standard rovnako ako Programs */
+.programs-stack{grid-auto-rows:1fr}
