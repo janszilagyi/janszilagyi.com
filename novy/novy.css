@@ -248,3 +248,12 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 /* 5. 12. 2026 (Ján, 2. verzia): pri načítaní najprv fotka, potom sa za ňou poskladá text (tituly + SZILÁGYI) */
 .revealed .hero-portrait img,.revealed.fx3 .hero-portrait img.base{transition:opacity 1s cubic-bezier(.16,1,.3,1) .05s,transform 1.2s cubic-bezier(.16,1,.3,1) .05s,filter .5s}
 .lead{margin-top:40px}
+
+/* 5. 12. 2026 (Ján – plynulosť úvodu): animácie bežia na GPU vrstvách; fotka sa už nehýbe, len plynulo objaví (bez prepočítavania žiary v každom snímku) */
+.hero-name .ch,.hero-roles span i{will-change:transform;backface-visibility:hidden}
+.hero-portrait img{will-change:opacity;transform:none}
+.revealed .hero-portrait img,.revealed.fx3 .hero-portrait img.base{transition:opacity 1.1s cubic-bezier(.25,.1,.25,1) .05s,filter .5s}
+.settled .hero-name .ch,.settled .hero-roles span i{will-change:auto}
+.preloader{will-change:transform}
+.hero-name .ch{transition:transform 1.15s cubic-bezier(.22,1,.36,1)}
+.hero-roles:not(.ready) span i{transition:transform 1s cubic-bezier(.22,1,.36,1)}
