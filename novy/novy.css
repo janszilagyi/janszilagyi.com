@@ -70,7 +70,7 @@ img{display:block;max-width:100%}
   .hero-desc{text-align:left}
   .hero-portrait{width:124vw;height:70svh}
   .hero-cue{display:none}
-  .hero-name{top:calc(84px + 17vw);bottom:auto}
+  .hero-name{top:max(calc(84px + 17vw),calc(32.5svh - 25vw));bottom:auto} /* hlava jemne prekrýva spodok mena na každom telefóne (ako malý iPhone) */
   .hero-name .line{font-size:27.5vw;padding-top:.2em}
 }
 
@@ -205,12 +205,12 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 
 .timeline li>div{align-self:center}
 
-/* Efekt fotky: bez 3D náklonu (Ján, 5. 12. 2026) – pri kurzore len jemné zväčšenie a silnejší tyrkysový lem */
+/* Efekt fotky (Ján, 5. 12. 2026): statická, bez náklonu a bez zväčšenia – pri kurzore len silnejší tyrkysový lem + nápis Work with me */
 .fx3 .hero-portrait{perspective:1100px}
 .fx3 .hero-portrait img.base{transition:transform .5s cubic-bezier(.16,1,.3,1),filter .5s,opacity 1.2s}
 /* Lem (Ján, 5. 12. 2026): jemný stály tyrkysový obrys + slabá žiara; pri kurzore o niečo silnejší – nie svätožiara */
 .hero-portrait img{filter:drop-shadow(0 0 1.5px rgba(0,229,204,.75)) drop-shadow(0 0 12px rgba(0,229,204,.22))}
-.revealed.fx3.hov .hero-portrait img.base{transform:scale(1.03);filter:drop-shadow(0 0 2px rgba(0,229,204,.9)) drop-shadow(0 0 22px rgba(0,229,204,.34))}
+.revealed.fx3.hov .hero-portrait img.base{filter:drop-shadow(0 0 2px rgba(0,229,204,.9)) drop-shadow(0 0 22px rgba(0,229,204,.34))}
 
 /* Úvod: tituly vpravo rovnakým písmom ako role vľavo */
 .hero-titles{text-align:right}
