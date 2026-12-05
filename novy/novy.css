@@ -64,12 +64,14 @@ img{display:block;max-width:100%}
 .revealed .hero-desc,.revealed .hero-portrait img{opacity:1;transform:none}
 .revealed .hero-cue{opacity:1}
 @media (max-width:900px){
-  .hero-top{flex-direction:column;padding-top:96px}
+  /* Mobil (Ján, 5. 12. 2026): ako počítač na výšku – tituly v dvoch stĺpcoch, SZILÁGYI cez celú šírku za Jánom vo výške hrudníka */
+  .hero-top{flex-direction:row;gap:12px;padding-top:92px}
+  .hero-roles{font-size:5.1vw;line-height:1.06}
   .hero-desc{text-align:left}
-  .hero-portrait{width:94vw;height:60vh}
+  .hero-portrait{width:124vw;height:70svh}
   .hero-cue{display:none}
-  .hero-name{bottom:2vh}
-  .hero-name .line{font-size:28vw}
+  .hero-name{top:calc(84px + 17vw);bottom:auto}
+  .hero-name .line{font-size:27.5vw;padding-top:.2em}
 }
 
 /* Buttons */
@@ -212,4 +214,4 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 
 /* Úvod: tituly vpravo rovnakým písmom ako role vľavo */
 .hero-titles{text-align:right}
-@media (max-width:900px){.hero-titles{text-align:left}}
+
