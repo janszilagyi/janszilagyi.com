@@ -68,16 +68,12 @@
   if (btn) btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
   nav.querySelectorAll('ul a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
 
-  // Efekt fotky v úvode (Ján zvolil 4. 12. 2026): 3D náklon za kurzorom + tyrkysový lem svetla
+  // Efekt fotky v úvode: bez náklonu (Ján, 5. 12. 2026) – pri kurzore jemné zväčšenie + silnejší lem (CSS)
   var ph = document.querySelector('.hero-portrait'), pimg0 = ph && ph.querySelector('img');
   if (pimg0 && !reduce && window.matchMedia('(hover: hover)').matches) {
     pimg0.classList.add('base'); body.classList.add('fx3');
     pimg0.addEventListener('mouseenter', function () { body.classList.add('hov'); });
     pimg0.addEventListener('mouseleave', function () { body.classList.remove('hov'); pimg0.style.transform = ''; });
-    pimg0.addEventListener('mousemove', function (e) {
-      var r = pimg0.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      pimg0.style.transform = 'rotateY(' + ((x - .5) * 16) + 'deg) rotateX(' + ((.5 - y) * 10) + 'deg) scale(1.03)';
-    });
   }
 
   // Kurzor: tyrkysová bodka, nad odkazom a fotkou sa zmení na monogram JS (ako vľavo hore)
