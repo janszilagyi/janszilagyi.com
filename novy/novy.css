@@ -245,6 +245,6 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 
 /* 5. 12. 2026 (Ján): rovnaká medzera medzi nadpisom sekcie a obsahom vo všetkých sekciách */
 .block>.sec-head+*,.block>div.rv:first-child+*{margin-top:40px}
-/* 5. 12. 2026 (Ján): pri načítaní najprv text (tituly + SZILÁGYI), až potom fotka – nič sa neprekrýva počas animácie */
-.revealed .hero-portrait img,.revealed.fx3 .hero-portrait img.base{transition:opacity 1s cubic-bezier(.16,1,.3,1) 1.35s,transform 1.2s cubic-bezier(.16,1,.3,1) 1.35s,filter .5s}
+/* 5. 12. 2026 (Ján, 2. verzia): pri načítaní najprv fotka, potom sa za ňou poskladá text (tituly + SZILÁGYI) */
+.revealed .hero-portrait img,.revealed.fx3 .hero-portrait img.base{transition:opacity 1s cubic-bezier(.16,1,.3,1) .05s,transform 1.2s cubic-bezier(.16,1,.3,1) .05s,filter .5s}
 .lead{margin-top:40px}
