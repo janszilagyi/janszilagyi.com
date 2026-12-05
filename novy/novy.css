@@ -221,3 +221,24 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 .hero-hint{position:absolute;left:66%;top:44%;padding:9px 16px;border:1px solid var(--accent);border-radius:999px;background:rgba(11,11,12,.78);font:500 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff;white-space:nowrap;opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .35s;pointer-events:none}
 .hov .hero-hint{opacity:1;transform:none}
 @media (hover:none){.hero-hint{display:none}}
+
+/* 5. 12. 2026 (Ján): úvodné tituly – rovnaký efekt ako Results pri kurzore (posun + tyrkysová čiarka + tyrkysová farba) */
+@media (hover:hover){
+  .hero-roles span{position:relative;cursor:default}
+  .hero-roles:not(.hero-titles) span{padding-right:var(--hx);margin-right:calc(var(--hx) * -1)}
+  .hero-titles span{padding-left:var(--hx);margin-left:calc(var(--hx) * -1)}
+  .hero-roles{--hx:clamp(48px,5vw,84px)}
+  .revealed .hero-roles span:hover i{transition:transform .45s cubic-bezier(.16,1,.3,1),color .3s}
+  .revealed .hero-roles:not(.hero-titles) span:hover i{transform:translateX(var(--hx));color:var(--accent)}
+  .revealed .hero-titles span:hover i{transform:translateX(calc(var(--hx) * -1));color:var(--accent)}
+  .hero-roles span::before{content:'';position:absolute;top:50%;height:4px;width:0;margin-top:-2px;background:var(--accent);transition:width .45s cubic-bezier(.16,1,.3,1);pointer-events:none}
+  .hero-roles:not(.hero-titles) span::before{left:0}
+  .hero-titles span::before{right:0}
+  .revealed .hero-roles span:hover::before{width:calc(var(--hx) - 14px)}
+}
+/* 5. 12. 2026 (Ján): TRANSFORM v príprave – bez prekliku, bez rozsvietenia, stlmené a „tajomné“ */
+.card.soon{cursor:default;opacity:.42;filter:grayscale(1);background:var(--surface)}
+.card.soon:hover{border-color:var(--line);transform:none}
+.card.soon .meta{color:var(--muted)}
+.card.soon p{filter:blur(2.5px);user-select:none}
+.card.soon .go{border-bottom-color:var(--line);color:var(--muted)}
