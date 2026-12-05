@@ -261,3 +261,9 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 .hero-roles:not(.hero-titles) span i{transform:translateX(-110%)}
 .hero-titles span i{transform:translateX(110%)}
 .revealed .hero-roles span i{transform:none}
+/* 5. 12. 2026 (Alexa kolo 7): karta TRANSFORM ostáva stlmená a neaktívna, ale stavové texty a názov sú čitateľné aj na mobile */
+.card.soon{opacity:1;filter:none;background:var(--surface)}
+.card.soon h3{color:#8A8F94}
+.card.soon .meta,.card.soon .go{color:#B9BDC1}
+.card.soon .go{border-bottom-color:#3a3d41}
+.card.soon p{opacity:.45;filter:blur(2.5px)}
