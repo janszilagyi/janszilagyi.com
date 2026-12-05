@@ -9,29 +9,29 @@
 <meta name="theme-color" content="#0B0B0C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--black:#0B0B0C;--white:#FFFFFF;--accent:#BFA474;--soft:#C9C9CC;
-    --serif:'Bodoni Moda',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif}
+  :root{--black:#08080a;--white:#f3f1ea;--accent:#00E5CC; --on-accent:#04201D;--soft:#b9bdc1;
+    --display:'Anton',Impact,'Arial Narrow',sans-serif; --serif:'Inter',system-ui,-apple-system,sans-serif;--sans:'Inter',system-ui,-apple-system,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--black);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;justify-content:center}
   main{width:100%;max-width:440px;padding:56px 24px 40px;display:flex;flex-direction:column}
   .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:500}
-  h1{font-family:var(--serif);font-weight:600;font-size:46px;line-height:1.02;margin:14px 0 8px}
+  h1{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:46px;line-height:1.02;margin:14px 0 8px}
   .role{font-size:15px;color:var(--soft)}
-  .tagline{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:20px;margin:18px 0 26px}
-  .line{height:1px;background:rgba(191,164,116,.45);margin:4px 0 22px}
+  .tagline{font-family:var(--serif);font-style:normal;font-weight:500;color:var(--accent);font-size:20px;margin:18px 0 26px}
+  .line{height:1px;background:rgba(0,229,204,.45);margin:4px 0 22px}
   .proof{list-style:none;margin-bottom:26px}
-  .proof li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(191,164,116,.2);font-size:14px}
-  .proof b{font-family:var(--serif);font-weight:500;font-size:17px;color:var(--white)}
+  .proof li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(0,229,204,.2);font-size:14px}
+  .proof b{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:17px;color:var(--white)}
   .proof span{color:var(--soft);text-align:right}
   .btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:6px;font-size:15px;font-weight:500;text-decoration:none;margin-bottom:10px}
-  .primary{background:var(--accent);color:var(--black)}
+  .primary{background:var(--accent);color:var(--on-accent)}
   .outline{border:1px solid rgba(255,255,255,.85);color:var(--white)}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .grid .btn{margin-bottom:0}
   .links{margin-top:24px;display:flex;flex-direction:column;gap:14px}
-  .links a{color:var(--white);text-decoration:none;font-family:var(--serif);font-size:19px;display:flex;justify-content:space-between;border-bottom:1px solid rgba(191,164,116,.25);padding-bottom:12px}
+  .links a{color:var(--white);text-decoration:none;font-family:var(--serif);font-size:19px;display:flex;justify-content:space-between;border-bottom:1px solid rgba(0,229,204,.25);padding-bottom:12px}
   .links a::after{content:"→";color:var(--accent)}
   footer{margin-top:auto;padding-top:34px;font-size:12px;color:#77777c;text-align:center;letter-spacing:.04em}
 </style>
