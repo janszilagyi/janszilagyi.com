@@ -32,7 +32,14 @@
     });
   });
 
-  function reveal() { body.classList.remove('loading'); body.classList.add('revealed'); }
+  function reveal() {
+    body.classList.remove('loading'); body.classList.add('revealed');
+    // 5. 12. 2026 (Ján): po úvodnej animácii zrušiť oneskorenia, aby efekt pri kurzore na tituloch bol plynulý ako v Results
+    setTimeout(function () {
+      document.querySelectorAll('.hero-roles i').forEach(function (el) { el.style.transitionDelay = '0s'; });
+      document.querySelectorAll('.hero-roles').forEach(function (el) { el.classList.add('ready'); });
+    }, 1800);
+  }
 
   // Preloader: počítadlo 0 → 100 %, potom sa stiahne hore
   var pl = document.querySelector('.preloader'), n = document.getElementById('pl-n');
