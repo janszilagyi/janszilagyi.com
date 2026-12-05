@@ -9,7 +9,7 @@
     Array.prototype.forEach.call(t, function (c, i) {
       var s = document.createElement('span');
       s.className = 'ch'; s.textContent = c;
-      s.style.transitionDelay = (0.75 + li * 0.24 + i * 0.035) + 's'; // 5. 12. (Ján): najprv fotka, potom sa za ňou poskladá meno
+      s.style.transitionDelay = (0.75 + li * 0.24 + i * 0.025) + 's'; // 5. 12. (Ján): najprv fotka, potom sa za ňou poskladá meno
       el.appendChild(s);
     });
   });

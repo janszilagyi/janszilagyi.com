@@ -257,3 +257,7 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 .preloader{will-change:transform}
 .hero-name .ch{transition:transform 1.15s cubic-bezier(.22,1,.36,1)}
 .hero-roles:not(.ready) span i{transition:transform 1s cubic-bezier(.22,1,.36,1)}
+/* 5. 12. 2026 (Ján): malé nápisy pri fotke prichádzajú z bokov dovnútra (vľavo zľava, vpravo sprava); SZILÁGYI vyjde zospodu hore */
+.hero-roles:not(.hero-titles) span i{transform:translateX(-110%)}
+.hero-titles span i{transform:translateX(110%)}
+.revealed .hero-roles span i{transform:none}
