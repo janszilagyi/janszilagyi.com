@@ -271,3 +271,9 @@ section.block>.label{font-size:13px;letter-spacing:.2em}
   .top + section.block{border-top:0;position:relative}
   .top + section.block::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--line) 0,var(--line) var(--g1,100%),transparent var(--g2,100%),transparent var(--g3,100%),var(--line) var(--g4,100%))}
 }
+/* Vrátené (Ján, 6. 12. 2026): fotka sedí na celej línii, bez prechodu */
+@media (min-width:900px){
+  .top .hero img{-webkit-mask-image:none;mask-image:none}
+  .top + section.block{border-top:1px solid var(--line)}
+  .top + section.block::before{display:none}
+}
