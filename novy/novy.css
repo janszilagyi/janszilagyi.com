@@ -279,3 +279,9 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
   #the-standard .programs-stack:has(> .card:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr}
   #the-standard .programs-stack:has(> .card:nth-child(3)) .card{grid-column:auto;min-height:clamp(220px,18vw,260px)}
 }
+/* Kontakt: WhatsApp + Instagram vedľa seba na celú šírku, e-mail pod nimi na celú šírku (Ján, 6. 12. 2026) */
+.contact .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact .row .btn{width:100%;justify-content:center;text-align:center;min-width:0}
+.contact .row .btn:last-child{grid-column:1/-1}
+/* Päta na mobile na stred */
+@media (max-width:760px){.foot{flex-direction:column;align-items:center;text-align:center;gap:8px}}
