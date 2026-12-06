@@ -346,3 +346,6 @@ html.cur-on .sticky-cta{cursor:pointer}
 @media (max-width:899px){
   .closing .btn{max-width:none;width:100%;min-height:50px;border-radius:999px;box-shadow:0 0 26px rgba(0,229,204,.35)}
 }
+/* CHCEM SA PRIDAŤ veľkými písmenami – počítač aj mobil (Ján, 6. 12. 2026) */
+.btn,.sticky-cta{text-transform:uppercase;letter-spacing:.08em}
+@media (min-width:900px){.sticky-cta:hover,.sticky-cta:focus-visible{width:262px}}
