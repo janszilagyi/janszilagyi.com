@@ -255,3 +255,6 @@ html.cur-on,html.cur-on a,html.cur-on summary{cursor:none}
 @media (max-width:899px){.top .hero img{max-height:none;width:100%}.top .hero{margin:14px -22px 0}}
 @media (max-width:899px){.top .hero img{max-height:68vh;width:auto;margin:0 auto}.top .hero{margin:14px 0 0}.top .hero::after{display:block;height:14%}}
 @media (min-width:900px){.top .intro h1{font-size:clamp(52px,min(7.4vw,11.5vh),138px)}}
+/* Názvy sekcií väčšie (Ján, 6. 12. 2026) */
+section.block>.label{font-size:13px;letter-spacing:.2em}
+@media (min-width:900px){section.block>.label{font-size:15px}}
