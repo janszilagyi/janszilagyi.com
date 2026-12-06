@@ -322,3 +322,11 @@ h1.slide.in .ln-w i{transform:none}
   .sticky-cta .pulse{display:block;position:relative;width:10px;height:10px;border-radius:50%;background:var(--on-accent)}
   .sticky-cta .pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--on-accent);animation:pls 1.8s ease-out infinite}
 }
+/* Počítač: varianta B – len pulzujúca bodka, pri kurzore sa vysunie text; mobil ostáva ovál (Ján, 6. 12. 2026) */
+@media (min-width:900px){
+  .sticky-cta{gap:0;width:50px;padding:0 0 0 20px;overflow:hidden;transition:opacity .45s,transform .45s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1),gap .5s,box-shadow .3s}
+  .sticky-cta .cta-t{opacity:0;white-space:nowrap;transition:opacity .25s}
+  .sticky-cta:hover,.sticky-cta:focus-visible{width:206px;gap:12px}
+  .sticky-cta:hover .cta-t,.sticky-cta:focus-visible .cta-t{opacity:1;transition-delay:.15s}
+  .sticky-cta .pulse{flex:none}
+}
