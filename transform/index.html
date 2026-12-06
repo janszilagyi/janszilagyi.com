@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="transform.css?v=34">
+<link rel="stylesheet" href="transform.css?v=35">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png?v=2">
@@ -168,7 +168,7 @@
 (function(){if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 document.documentElement.classList.add('cur-on');var c=document.createElement('div');c.className='cur';c.innerHTML='<img src="/images/transform-longevity-mark.png" alt="" width="160" height="87">';document.body.appendChild(c);
 var lg=document.querySelector('.masthead .partner'),lr=lg&&lg.getBoundingClientRect(),mx=lr?lr.left+lr.width/2:innerWidth/2,my=lr?lr.top+lr.height*.3:innerHeight/2,rx=mx,ry=my,moved=false;if(lg){lg.classList.add('lit');c.classList.add('big')}addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(!moved){moved=true;lg&&lg.classList.remove('lit')}},{passive:true});
-document.addEventListener('mouseover',function(e){c.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,summary')))});
+document.addEventListener('mouseover',function(e){var sc=e.target.closest&&e.target.closest('.sticky-cta');c.classList.toggle('hide',!!sc);c.classList.toggle('big',!sc&&!!(e.target.closest&&e.target.closest('a,button,summary')))});
 (function l(){rx+=(mx-rx)*.24;ry+=(my-ry)*.24;c.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(l)})();})();
 </script>
 <script>

@@ -334,3 +334,15 @@ h1.slide.in .ln-w i{transform:none}
 @media (max-width:899px){
   .sticky-cta{left:16px;right:16px;justify-content:center;padding:0 22px;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 26px rgba(0,229,204,.35)}
 }
+/* Počítač: bodka veľkosti písma nadpisov, nad tlačidlom bez symbolu Longevity (normálna ruka) – Ján 6. 12. 2026 */
+.cur.hide{opacity:0!important}
+html.cur-on .sticky-cta{cursor:pointer}
+@media (min-width:900px){
+  .sticky-cta{width:clamp(48px,3.9vw,60px);height:clamp(48px,3.9vw,60px);min-height:0;padding:0 0 0 calc((clamp(48px,3.9vw,60px) - 12px)/2)}
+  .sticky-cta .pulse{width:12px;height:12px}
+  .sticky-cta:hover,.sticky-cta:focus-visible{width:232px}
+}
+/* Mobil: tlačidlo v závere rovnaký ovál ako plávajúce, bez bodky */
+@media (max-width:899px){
+  .closing .btn{max-width:none;width:100%;min-height:50px;border-radius:999px;box-shadow:0 0 26px rgba(0,229,204,.35)}
+}
