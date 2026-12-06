@@ -157,3 +157,15 @@ footer a:hover{color:var(--accent)}
   .fit .list{grid-template-columns:1fr}
   .closing h2{max-width:none}
 }
+
+/* Poznámky Jána 6. 12. 2026: mäkčene a dĺžne sa nesmú prekrývať, nadpisy sekcií v jednom riadku, menovky v jednej farbe */
+.intro h1,section.block h2{line-height:1.12;padding-top:.06em}
+.label{color:var(--white)}
+.badge{color:var(--white);border-color:rgba(243,241,234,.5)}
+@media (min-width:900px){
+  .intro h1{line-height:1.08}
+  section.block h2{font-size:clamp(40px,4.6vw,72px);line-height:1.12;max-width:none}
+  .label{font-size:12px}
+}
+.intro h1,section.block h2,.intro h1{line-height:1.24}
+@media (min-width:900px){.intro h1{line-height:1.2}section.block h2{line-height:1.2}}
