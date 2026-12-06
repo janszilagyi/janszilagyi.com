@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="transform.css?v=27">
+<link rel="stylesheet" href="transform.css?v=28">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png?v=2">
@@ -37,7 +37,7 @@
  <div class="top">
   <div class="hero"><a class="hero-link" href="/#method" target="_blank" rel="noopener" aria-label="How I work – Ján Szilágyi (otvorí sa v novej karte)"><img src="/images/transform-hero-b14.webp?v=1" alt="Ján Szilágyi, tréner" width="682" height="1249"></a></div>
   <header class="intro">
-    <h1 id="tw" aria-label="Schudni. Zosilnej. Ži zdravšie.">Schudni.<br> Zosilnej.<br> Ži zdravšie.</h1>
+    <h1 id="tw" class="slide" aria-label="Schudni. Zosilnej. Ži zdravšie."><span class="ln-w" aria-hidden="true"><i>Schudni.</i></span><span class="ln-w" aria-hidden="true"><i>Zosilnej.</i></span><span class="ln-w" aria-hidden="true"><i>Ži zdravšie.</i></span></h1>
     <p>Komunita žien, ktoré s pomocou trénera a aplikácie budujú zdravé návyky a navzájom sa podporujú.</p>
   </header>
  </div>
@@ -167,19 +167,15 @@
 /* Kurzor: tyrkysová bodka, nad fotkou a odkazmi symbol nekonečna z loga Longevity (Ján, 6. 12. 2026) */
 (function(){if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 document.documentElement.classList.add('cur-on');var c=document.createElement('div');c.className='cur';c.innerHTML='<img src="/images/transform-longevity-mark.png" alt="" width="160" height="87">';document.body.appendChild(c);
-var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+var lg=document.querySelector('.masthead .partner'),lr=lg&&lg.getBoundingClientRect(),mx=lr?lr.left+lr.width/2:innerWidth/2,my=lr?lr.top+lr.height*.3:innerHeight/2,rx=mx,ry=my,moved=false;if(lg){lg.classList.add('lit');c.classList.add('big')}addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(!moved){moved=true;lg&&lg.classList.remove('lit')}},{passive:true});
 document.addEventListener('mouseover',function(e){c.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,summary')))});
 (function l(){rx+=(mx-rx)*.24;ry+=(my-ry)*.24;c.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(l)})();})();
 </script>
 <script>
-/* Úvod: po rozbehnutí línií sa nadpis postupne vpíše, potom sa objaví veta (Ján, 6. 12. 2026) */
-(function(){var h=document.getElementById('tw');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var lines=['Schudni.','Zosilnej.','Ži zdravšie.'],chars=[],p=h.parentNode.querySelector('p');h.innerHTML='';
-lines.forEach(function(l,i){var w=document.createElement('span');w.setAttribute('aria-hidden','true');l.split('').forEach(function(c){var x=document.createElement('span');x.className='tw-c';x.textContent=c;w.appendChild(x);chars.push(x)});chars.push(null);h.appendChild(w);if(i<lines.length-1)h.appendChild(document.createElement('br'))});
-var car=document.createElement('span');car.className='tw-caret';car.setAttribute('aria-hidden','true');if(p)p.classList.add('tw-wait');
-var i=0;function step(){if(i>=chars.length){setTimeout(function(){car.classList.add('off');if(p)p.classList.remove('tw-wait')},700);return}
-var c=chars[i++];if(c===null){setTimeout(step,260);return}c.classList.add('on');c.after(car);setTimeout(step,c.textContent===' '?40:62)}
-setTimeout(step,1250);})();
+/* Úvod (Ján, 6. 12. 2026): slová sa vysunú spoza ramena zľava doprava; kurzor začína na logu Longevity, logo svieti */
+(function(){var h=document.getElementById('tw'),p=h&&h.parentNode.querySelector('p');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(h)h.classList.add('in');return}
+if(p)p.classList.add('tw-wait');setTimeout(function(){h&&h.classList.add('in')},1150);setTimeout(function(){p&&p.classList.remove('tw-wait')},2350);})();
 </script>
 </body>
 </html>
