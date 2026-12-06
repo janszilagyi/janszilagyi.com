@@ -179,3 +179,9 @@ footer a:hover{color:var(--accent)}
 @media (min-width:900px){.topbar .partner img{height:40px}}
 .topbar{gap:12px}.topbar .home{white-space:nowrap}
 @media (max-width:899px){.topbar .partner img{height:22px}.topbar .home{font-size:17px}.topbar .label{letter-spacing:.14em}}
+/* Logo Longevity dominantné v strede línie (Ján, 6. 12. 2026) */
+.topbar{display:flex;justify-content:space-between;border-bottom:0}
+.partner-line{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);text-decoration:none;margin:6px 0 4px}
+.partner-line::before,.partner-line::after{content:"";flex:1;height:1px;background:var(--line)}
+.partner-line img{display:block;height:auto;width:clamp(120px,14vw,200px);transition:opacity .2s}
+.partner-line:hover img{opacity:.85}
