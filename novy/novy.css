@@ -274,3 +274,8 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 .programs-stack .card.feature:not(.soon){background:var(--surface)}
 /* 5. 12. 2026 (Alexa kolo 9 + Ján): všetky karty v stĺpci rovnako vysoké aj na mobile; The Standard rovnako ako Programs */
 .programs-stack{grid-auto-rows:1fr}
+/* The Standard: 1–2 články pod sebou na celú šírku, od 3 článkov dva vedľa seba (Ján, 6. 12. 2026) */
+@media (min-width:760px){
+  #the-standard .programs-stack:has(> .card:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr}
+  #the-standard .programs-stack:has(> .card:nth-child(3)) .card{grid-column:auto;min-height:clamp(220px,18vw,260px)}
+}
