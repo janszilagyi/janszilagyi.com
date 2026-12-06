@@ -219,3 +219,24 @@ html.cur-on,html.cur-on a,html.cur-on summary{cursor:none}
 .top .hero::after{display:block;height:16%}
 .top .hero{margin-top:14px}
 @media (min-width:900px){.top .hero{margin-top:0}.top .intro{padding-top:calc(min(80vh,860px)*.287 - 58px)}}
+/* Poznámky Jána 6. 12. 2026 (2): bez menovky a tlačidla v úvode, väčší nadpis, kurzor so symbolom Longevity, línie sa rozbehnú od loga do krajov */
+.cur img{display:block;width:34px;height:auto;opacity:0;transition:opacity .2s}
+.cur.big{width:52px;height:30px;margin:-15px 0 0 -26px;background:transparent;border-width:0;border-radius:0}
+.cur.big img{opacity:1;width:52px}
+.top .intro p{margin-bottom:0}
+.masthead .ln{position:relative;overflow:visible;background:none}
+.masthead .ln::before{content:"";position:absolute;inset:0;background:var(--line);clip-path:inset(0 0 0 0);animation:lnL 1.6s cubic-bezier(.45,0,.25,1) .35s both}
+.masthead .ln:last-child::before{animation-name:lnR}
+.masthead .ln::after{content:"";position:absolute;top:-1px;width:56px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#d8fff9,transparent);box-shadow:0 0 8px rgba(0,229,204,.95),0 0 18px rgba(0,229,204,.6);opacity:0;animation:runL 1.6s cubic-bezier(.45,0,.25,1) .35s both}
+.masthead .ln:last-child::after{animation-name:runR}
+@keyframes lnL{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes lnR{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes runL{0%{right:0;opacity:0}12%{opacity:1}85%{opacity:1}100%{right:calc(100% - 56px);opacity:0}}
+@keyframes runR{0%{left:0;opacity:0}12%{opacity:1}85%{opacity:1}100%{left:calc(100% - 56px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.masthead .ln::before,.masthead .ln::after{animation:none}}
+@media (min-width:900px){
+  .top .hero img{height:min(76vh,820px)}
+  .top{padding-bottom:0}
+  .top .intro{padding-top:calc(min(76vh,820px)*.287 - 6px)}
+  .top .intro h1{font-size:clamp(64px,7.4vw,138px);margin:0 0 26px}
+}
