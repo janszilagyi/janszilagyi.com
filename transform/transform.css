@@ -303,3 +303,4 @@ h1.slide.in .ln-w i{transform:none}
   .sticky-cta{display:flex;align-items:center;justify-content:center;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;min-height:52px;border-radius:6px;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.04em;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.5);transform:translateY(130%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
   .sticky-cta.show{transform:none}
 }
+.closing h2 .nl{display:block}
