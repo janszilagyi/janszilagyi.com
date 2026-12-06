@@ -315,3 +315,10 @@ h1.slide.in .ln-w i{transform:none}
 }
 @keyframes pls{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.8);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sticky-cta .pulse::after{animation:none}}
+/* Mobil = rovnaké tlačidlo ako na počítači: ovál vpravo dole s pulzujúcou bodkou (Ján, 6. 12. 2026) */
+@media (max-width:899px){
+  .sticky-cta{display:inline-flex;align-items:center;gap:12px;left:auto;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:50px;padding:0 22px 0 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px rgba(0,229,204,.25);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.22,1,.36,1)}
+  .sticky-cta.show{opacity:1;transform:none;pointer-events:auto}
+  .sticky-cta .pulse{display:block;position:relative;width:10px;height:10px;border-radius:50%;background:var(--on-accent)}
+  .sticky-cta .pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--on-accent);animation:pls 1.8s ease-out infinite}
+}
