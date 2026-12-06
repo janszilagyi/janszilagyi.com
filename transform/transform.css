@@ -365,3 +365,6 @@ html.cur-on .sticky-cta,html.cur-on .btn{cursor:none}
   .sticky-cta .cta-t{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding-left:22px;pointer-events:none}
   .sticky-cta:hover,.sticky-cta:focus-visible{width:290px}
 }
+/* Záver: prvý riadok väčší, slovo DNES tyrkysové (Ján, 6. 12. 2026) */
+.closing h2 .big{font-size:1.45em;line-height:1.12}
+.closing h2 .hl{font-style:normal;color:var(--accent)}
