@@ -185,3 +185,13 @@ footer a:hover{color:var(--accent)}
 .partner-line::before,.partner-line::after{content:"";flex:1;height:1px;background:var(--line)}
 .partner-line img{display:block;height:auto;width:clamp(120px,14vw,200px);transition:opacity .2s}
 .partner-line:hover img{opacity:.85}
+/* Horná lišta: meno – línia – logo Longevity – línia – PREMENA v jednom riadku, logo až pri vrchu (Ján, 6. 12. 2026) */
+.masthead{display:flex;align-items:center;gap:clamp(10px,1.6vw,24px);padding-top:10px}
+.masthead .home{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(15px,1.6vw,20px);text-decoration:none;white-space:nowrap}
+.masthead .home:hover{color:var(--accent)}
+.masthead .label{white-space:nowrap}
+.masthead .ln{flex:1;height:1px;background:var(--line);min-width:12px}
+.masthead .partner{display:block;line-height:0}
+.masthead .partner img{display:block;height:auto;width:clamp(96px,14vw,200px);transition:opacity .2s}
+.masthead .partner:hover img{opacity:.85}
+@media (max-width:899px){.masthead .label{letter-spacing:.12em;font-size:10px}}
