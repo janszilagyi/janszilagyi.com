@@ -258,3 +258,16 @@ html.cur-on,html.cur-on a,html.cur-on summary{cursor:none}
 /* Názvy sekcií väčšie (Ján, 6. 12. 2026) */
 section.block>.label{font-size:13px;letter-spacing:.2em}
 @media (min-width:900px){section.block>.label{font-size:15px}}
+/* Kto som: čísla (Ján, 6. 12. 2026) */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 26px}
+.stat{border:1px solid rgba(243,241,234,.1);border-radius:14px;padding:16px 12px;background:#111114;transition:border-color .3s}
+.stat .v{display:block;font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,3.4vw,52px);line-height:1.1;color:var(--white)}
+.stat .k{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--soft);margin-top:4px}
+@media (hover:hover){.stat:hover{border-color:var(--accent)}}
+@media (min-width:900px){.stats{gap:22px;max-width:900px}.stat{padding:26px 30px}.stat .k{font-size:14px}}
+/* Prechod fotky do čiernej a línia za fotkou (Ján, 6. 12. 2026) */
+@media (min-width:900px){
+  .top .hero img{-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent);mask-image:linear-gradient(to bottom,#000 82%,transparent)}
+  .top + section.block{border-top:0;position:relative}
+  .top + section.block::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--line) 0,var(--line) var(--g1,100%),transparent var(--g2,100%),transparent var(--g3,100%),var(--line) var(--g4,100%))}
+}

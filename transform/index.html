@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="transform.css?v=23">
+<link rel="stylesheet" href="transform.css?v=24">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png?v=2">
@@ -96,7 +96,14 @@
     <span class="label">Kto som</span>
     <h2>Ján Szilágyi</h2>
     <p class="titles">Majster Európy 2026 · Majster Slovenska 2026 · Vicemajster sveta 2025</p>
-    <p>Od roku 2019 pomáham ľuďom schudnúť, zosilnieť a zmeniť návyky. Nie kvôli súťažiam, ale kvôli zdraviu, energii a tomu, ako sa cítia vo vlastnom tele.</p>
+    <div class="stats">
+      <div class="stat"><span class="v">2019</span><span class="k">trénujem ľudí</span></div>
+      <div class="stat"><span class="v">20+</span><span class="k">súťaží na pódiu</span></div>
+      <div class="stat"><span class="v">Natural</span><span class="k">bez skratiek</span></div>
+    </div>
+    <p>Súťažím v natural kulturistike, takže každý môj výsledok je bez skratiek a bez zakázaných látok.</p>
+    <p>Od roku 2019 trénujem ľudí individuálne, od úplných začiatočníkov až po tých, ktorí chcú výkon. Pomáham im schudnúť, zosilnieť a zmeniť návyky. Nie kvôli súťažiam, ale kvôli zdraviu, energii a tomu, ako sa cítia vo vlastnom tele.</p>
+    <p>V roku 2026 som túto disciplínu priniesol zo Slovenska do Dubaja. Cez TRANSFORM ju odovzdávam online ženám zo Slovenska a Česka.</p>
     <p>Na sebe som si overil, že výsledky prichádzajú bez skratiek a bez extrémov, len vďaka disciplíne, systému a trpezlivosti. To isté naučím aj teba.</p>
     <p class="quote">„Konzistentnosť poráža intenzitu.“</p>
   </section>
@@ -163,6 +170,13 @@ document.documentElement.classList.add('cur-on');var c=document.createElement('d
 var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
 document.addEventListener('mouseover',function(e){c.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,summary')))});
 (function l(){rx+=(mx-rx)*.24;ry+=(my-ry)*.24;c.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(l)})();})();
+</script>
+<script>
+/* Línia pod úvodom: pod fotkou sa stratí, viditeľná vľavo a vpravo (Ján, 6. 12. 2026) */
+(function(){var img=document.querySelector('.top .hero img'),sec=document.querySelector('.top + section.block');if(!img||!sec)return;
+function u(){var r=img.getBoundingClientRect(),s=sec.getBoundingClientRect();if(innerWidth<900){sec.style.removeProperty('--g1');return}
+var a=r.left-s.left+r.width*.21,b=r.left-s.left+r.width*.9;sec.style.setProperty('--g1',(a-60)+'px');sec.style.setProperty('--g2',(a+30)+'px');sec.style.setProperty('--g3',(b-30)+'px');sec.style.setProperty('--g4',(b+60)+'px')}
+addEventListener('resize',u);addEventListener('load',u);u();})();
 </script>
 </body>
 </html>
