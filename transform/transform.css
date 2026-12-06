@@ -277,3 +277,6 @@ section.block>.label{font-size:13px;letter-spacing:.2em}
   .top + section.block{border-top:1px solid var(--line)}
   .top + section.block::before{display:none}
 }
+/* Logo Longevity pri kurzore sa rozsvieti ako fotka (Ján, 6. 12. 2026) */
+.masthead .partner img{transition:filter .5s}
+.masthead .partner:hover img{opacity:1;filter:drop-shadow(0 0 2px rgba(0,229,204,.9)) drop-shadow(0 0 22px rgba(0,229,204,.34))}
