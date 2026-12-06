@@ -294,3 +294,12 @@ h1.slide .ln-w:nth-child(2) i{transition-delay:.16s}
 h1.slide .ln-w:nth-child(3) i{transition-delay:.32s}
 h1.slide.in .ln-w i{transform:none}
 .masthead .partner.lit img{filter:drop-shadow(0 0 2px rgba(0,229,204,.9)) drop-shadow(0 0 22px rgba(0,229,204,.34))}
+/* Vynáranie sekcií pri posúvaní (Ján, 6. 12. 2026) */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),border-color .3s}
+.rv.in{opacity:1;transform:none}
+/* Tlačidlo stále po ruke – len mobil */
+.sticky-cta{display:none}
+@media (max-width:899px){
+  .sticky-cta{display:flex;align-items:center;justify-content:center;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;min-height:52px;border-radius:6px;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.04em;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.5);transform:translateY(130%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+  .sticky-cta.show{transform:none}
+}

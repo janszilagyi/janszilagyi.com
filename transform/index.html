@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="transform.css?v=28">
+<link rel="stylesheet" href="transform.css?v=29">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png?v=2">
@@ -97,8 +97,8 @@
     <h2>Ján Szilágyi</h2>
     <p class="titles">Majster Európy 2026 · Majster Slovenska 2026 · Vicemajster sveta 2025</p>
     <div class="stats">
-      <div class="stat"><span class="v">2019</span><span class="k">trénujem ľudí</span></div>
-      <div class="stat"><span class="v">20+</span><span class="k">súťaží na pódiu</span></div>
+      <div class="stat"><span class="v" data-count="2019" data-from="2000">2019</span><span class="k">trénujem ľudí</span></div>
+      <div class="stat"><span class="v" data-count="20" data-suffix="+">20+</span><span class="k">súťaží na pódiu</span></div>
       <div class="stat"><span class="v">Natural</span><span class="k">bez skratiek</span></div>
     </div>
     <p>Súťažím v natural kulturistike, takže každý môj výsledok je bez skratiek a bez zakázaných látok.</p>
@@ -176,6 +176,20 @@ document.addEventListener('mouseover',function(e){c.classList.toggle('big',!!(e.
 (function(){var h=document.getElementById('tw'),p=h&&h.parentNode.querySelector('p');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(h)h.classList.add('in');return}
 if(p)p.classList.add('tw-wait');setTimeout(function(){h&&h.classList.add('in')},1150);setTimeout(function(){p&&p.classList.remove('tw-wait')},2350);})();
+</script>
+<a class="sticky-cta" href="https://wa.me/971586023655?text=Ahoj%20J%C3%A1n%2C%20chcem%20sa%20prida%C5%A5%20do%20programu%20TRANSFORM." target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">Chcem sa pridať</a>
+<script>
+/* Sekcie sa pri posúvaní jemne vynárajú, čísla sa napočítajú, na mobile tlačidlo stále po ruke (Ján, 6. 12. 2026) */
+(function(){var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=document.querySelectorAll('section.block>.label,section.block>h2,section.block>p,section.block>.stats .stat,.pillars>.pillar,.app-grid>.item,.list>li,.steps>li,.fit>div,.faq details,.closing .btn');
+if(!red&&'IntersectionObserver' in window){els.forEach(function(e){e.classList.add('rv')});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var e=x.target,sib=e.parentNode.children,i=Array.prototype.indexOf.call(sib,e);e.style.transitionDelay=Math.min(i,6)*70+'ms';e.classList.add('in');io.unobserve(e)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})}
+var nums=document.querySelectorAll('[data-count]');
+if(!red&&'IntersectionObserver' in window){var io2=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;var e=x.target,to=+e.dataset.count,fr=+(e.dataset.from||0),suf=e.dataset.suffix||'',t0=null;io2.unobserve(e);
+function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400),v=Math.round(fr+(to-fr)*(1-Math.pow(1-k,3)));e.textContent=v+(k===1?suf:'');if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});nums.forEach(function(e){e.textContent=(e.dataset.from||0);io2.observe(e)})}
+var cta=document.querySelector('.sticky-cta'),top=document.querySelector('.top'),cl=document.querySelector('.closing');
+function u(){var a=top.getBoundingClientRect().bottom<0,b=cl.getBoundingClientRect().top<innerHeight;cta.classList.toggle('show',a&&!b)}
+addEventListener('scroll',u,{passive:true});u();})();
 </script>
 </body>
 </html>
