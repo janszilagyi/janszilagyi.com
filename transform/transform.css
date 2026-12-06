@@ -240,3 +240,17 @@ html.cur-on,html.cur-on a,html.cur-on summary{cursor:none}
   .top .intro{padding-top:calc(min(76vh,820px)*.287 - 6px)}
   .top .intro h1{font-size:clamp(64px,7.4vw,138px);margin:0 0 26px}
 }
+/* Poznámky Jána 6. 12. 2026 (3): fotka väčšia a sedí na línii (od pása hore), názvy sekcií tyrkysové, rámčeky sa pri kurzore rozsvietia */
+.label{color:var(--accent)}
+.pillar,.app-grid .item,.steps li,.fit>div{transition:border-color .3s}
+@media (hover:hover){.pillar:hover,.app-grid .item:hover,.steps li:hover,.fit>div:hover{border-color:var(--accent)}}
+.top .hero::after{display:none}
+@media (min-width:900px){
+  .top{align-items:end;gap:clamp(24px,2.6vw,48px)}
+  .top .hero img{height:min(86vh,940px)}
+  .top .intro{align-self:start;padding-top:calc(min(86vh,940px)*.287 + clamp(18px,3vh,40px) - 6px)}
+  .top{padding-top:clamp(18px,3vh,40px)}
+  .top+section.block,.top~section.block:first-of-type{margin-top:0}
+}
+@media (max-width:899px){.top .hero img{max-height:none;width:100%}.top .hero{margin:14px -22px 0}}
+@media (max-width:899px){.top .hero img{max-height:68vh;width:auto;margin:0 auto}.top .hero{margin:14px 0 0}.top .hero::after{display:block;height:14%}}
