@@ -359,3 +359,9 @@ html.cur-on .btn{cursor:pointer}
 html.cur-on .sticky-cta,html.cur-on .btn{cursor:none}
 .cur.dark{background:#04201D;border-width:0;width:12px;height:12px;margin:-6px 0 0 -6px}
 .cur.dark img{opacity:0}
+/* Rozbalená bodka: text CHCEM SA PRIDAŤ na stred oválu, bodka ostáva vľavo (Ján, 6. 12. 2026) */
+@media (min-width:900px){
+  .sticky-cta{position:fixed}
+  .sticky-cta .cta-t{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding-left:22px;pointer-events:none}
+  .sticky-cta:hover,.sticky-cta:focus-visible{width:290px}
+}
