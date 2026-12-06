@@ -349,3 +349,9 @@ html.cur-on .sticky-cta{cursor:pointer}
 /* CHCEM SA PRIDAŤ veľkými písmenami – počítač aj mobil (Ján, 6. 12. 2026) */
 .btn,.sticky-cta{text-transform:uppercase;letter-spacing:.08em}
 @media (min-width:900px){.sticky-cta:hover,.sticky-cta:focus-visible{width:262px}}
+/* Počítač: tlačidlo v závere rovnaký ovál ako rozbalená bodka, bez symbolu Longevity nad ním (Ján, 6. 12. 2026) */
+html.cur-on .btn{cursor:pointer}
+@media (min-width:900px){
+  .closing .btn{min-width:0;width:auto;height:clamp(48px,3.9vw,60px);min-height:0;padding:0 34px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px rgba(0,229,204,.25);transition:box-shadow .3s}
+  .closing .btn:hover{opacity:1;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 34px rgba(0,229,204,.55)}
+}
