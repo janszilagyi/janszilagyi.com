@@ -280,3 +280,10 @@ section.block>.label{font-size:13px;letter-spacing:.2em}
 /* Logo Longevity pri kurzore sa rozsvieti ako fotka (Ján, 6. 12. 2026) */
 .masthead .partner img{transition:filter .5s}
 .masthead .partner:hover img{opacity:1;filter:drop-shadow(0 0 2px rgba(0,229,204,.9)) drop-shadow(0 0 22px rgba(0,229,204,.34))}
+/* Vpisovanie nadpisu (Ján, 6. 12. 2026) */
+.tw-c{visibility:hidden}.tw-c.on{visibility:visible}
+.tw-caret{display:inline-block;width:.07em;height:.82em;margin-left:.04em;background:var(--accent);vertical-align:-.04em;animation:twb .9s steps(1) infinite;transition:opacity .4s}
+.tw-caret.off{opacity:0}
+@keyframes twb{50%{opacity:0}}
+.intro p{transition:opacity .8s ease,transform .8s ease}
+.intro p.tw-wait{opacity:0;transform:translateY(8px)}
