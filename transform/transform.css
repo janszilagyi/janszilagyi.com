@@ -394,3 +394,8 @@ html.cur-on .sticky-cta,html.cur-on .btn{cursor:none}
 .phones{margin-left:auto;margin-right:auto}
 @media (min-width:760px){.phones{justify-content:center;grid-template-columns:repeat(2,300px)}}
 .combo{margin-left:auto;margin-right:auto}
+
+/* Fotky Jána: Kto som (7409) a záver (7297) – Ján + Martin, 8. 12. 2026 */
+.jan-photo{margin:28px auto 24px;max-width:420px}
+.jan-photo img{display:block;width:100%;height:auto;border-radius:10px;aspect-ratio:4/5;object-fit:cover;object-position:center 25%}
+.jan-close img{aspect-ratio:4/5;object-position:center 40%}
