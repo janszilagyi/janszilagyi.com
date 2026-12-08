@@ -285,3 +285,4 @@ html.cur-on, html.cur-on a, html.cur-on button{cursor:none}
 .contact .row .btn:last-child{grid-column:1/-1}
 /* Päta na mobile na stred */
 @media (max-width:760px){.foot{flex-direction:column;align-items:center;text-align:center;gap:8px}}
+.hero-roles span{padding-top:.14em;margin-top:-.14em}
