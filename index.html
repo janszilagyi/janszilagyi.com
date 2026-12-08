@@ -6,6 +6,9 @@
 <title>Ján Szilágyi – Natural Athlete & Coach, Dubai</title>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="description" content="Ján Szilágyi – natural bodybuilder, World Vice Champion and European Champion, coach based in Dubai. Discipline. System. Results.">
+<link rel="alternate" hreflang="en" href="https://janszilagyi.com/">
+<link rel="alternate" hreflang="sk" href="https://janszilagyi.com/sk/">
+<link rel="alternate" hreflang="x-default" href="https://janszilagyi.com/">
 <link rel="canonical" href="https://janszilagyi.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ján Szilágyi">
@@ -26,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/novy/novy.css?v=46">
+<link rel="stylesheet" href="/novy/menu.css?v=1">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png?v=2">
@@ -39,16 +43,22 @@
 
 <nav class="nav" aria-label="Main">
   <a class="mono" href="#top" translate="no"><b>JS</b><span>Ján Szilágyi</span></a>
-  <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
-  <ul>
-    <li><a href="#story">Story</a></li>
-    <li><a href="#results">Results</a></li>
-    <li><a href="#method">Method</a></li>
-    <li><a href="#the-standard" translate="no">The Standard</a></li>
-    <li><a href="#programs">Programs</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
 </nav>
+<div class="overlay" id="menu">
+  <ol>
+    <li><a href="#story"><span>01</span>Story</a></li>
+    <li><a href="#results"><span>02</span>Results</a></li>
+    <li><a href="#method"><span>03</span>Method</a></li>
+    <li><a href="#the-standard" translate="no"><span>04</span>The Standard</a></li>
+    <li><a href="#programs"><span>05</span>Programs</a></li>
+    <li><a href="#contact"><span>06</span>Contact</a></li>
+  </ol>
+  <div class="ov-foot">
+    <div class="links"><a href="https://wa.me/971586023655" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/jan_szilagyi/" target="_blank" rel="noopener">Instagram</a><a href="mailto:jan@janszilagyi.com">jan@janszilagyi.com</a></div>
+    <div class="lang" translate="no"><a href="/" aria-current="true">EN</a><span>·</span><a href="/sk/" hreflang="sk">SK / CZ</a></div>
+  </div>
+</div>
 
 <main>
   <!-- 1 · ÚVOD -->
@@ -247,5 +257,6 @@
 </footer>
 
 <script src="/novy/novy.js?v=29" defer></script>
+<script src="/novy/menu.js?v=1" defer></script>
 </body>
 </html>
