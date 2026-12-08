@@ -13,7 +13,7 @@ body.menu-open{overflow:hidden}
 .overlay{position:fixed;inset:0;z-index:60;background:#0b0b0c;display:flex;flex-direction:column;justify-content:space-between;padding:96px var(--gutter) var(--gutter);clip-path:circle(0 at calc(100% - var(--gutter) - 18px) 36px);transition:clip-path .7s cubic-bezier(.76,0,.24,1);visibility:hidden}
 .menu-open .overlay{clip-path:circle(150% at calc(100% - var(--gutter) - 18px) 36px);visibility:visible}
 .overlay ol{list-style:none;display:flex;flex-direction:column;gap:clamp(2px,1vh,10px)}
-.overlay ol a{display:flex;align-items:baseline;gap:16px;font-family:var(--display);text-transform:uppercase;font-size:clamp(34px,min(7.5vh,11.5vw),86px);line-height:1.02;color:var(--fg);transition:color .2s}
+.overlay ol a{display:flex;align-items:center;gap:16px;font-family:var(--display);text-transform:uppercase;font-size:clamp(34px,min(7.5vh,11.5vw),86px);line-height:1.02;color:var(--fg);transition:color .2s}
 .overlay ol a span{font:500 12px var(--sans);letter-spacing:.2em;color:var(--accent)}
 .overlay ol a:hover{color:var(--accent)}
 .overlay ol li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s cubic-bezier(.22,1,.36,1)}
@@ -31,3 +31,4 @@ html.cur-on .burger{cursor:pointer}
 body:has(.burger:hover) .cur{opacity:0!important}
 .burger:hover{background:rgba(0,229,204,.08)}
 .lang span[title]{color:var(--muted);opacity:.6}
+.overlay ol a span{display:inline-block;min-width:24px}
