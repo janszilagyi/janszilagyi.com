@@ -16,3 +16,9 @@
 .phones{max-width:640px}
 .combo{max-width:560px}
 @media (min-width:760px){.phones{grid-template-columns:repeat(2,280px);justify-content:start}}
+.phone .screen{aspect-ratio:auto}
+.phone .screen::after{height:18%}
+.phones{margin-left:auto;margin-right:auto}
+@media (min-width:760px){.phones{justify-content:center;grid-template-columns:repeat(2,300px)}}
+.combo{margin-left:auto;margin-right:auto}
+.var-tag{display:table;margin-left:auto;margin-right:auto}
