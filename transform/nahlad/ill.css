@@ -1,9 +1,0 @@
-
-.ill{display:block;width:150px;height:auto;margin:6px 0 14px}
-.ico{display:block;width:48px;height:48px;margin:8px 0 10px}
-.sico{display:block;width:34px;height:34px;margin:0 0 8px}
-.ill *, .ico *, .sico *{vector-effect:non-scaling-stroke}
-@media (prefers-reduced-motion:no-preference){
- .ill path,.ill rect,.ill circle,.ill line,.ill polyline,.ico path,.ico rect,.ico circle,.ico line{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s cubic-bezier(.22,1,.36,1) forwards}
-}
-@keyframes draw{to{stroke-dashoffset:0}}
