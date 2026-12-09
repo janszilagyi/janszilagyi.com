@@ -40,7 +40,7 @@
     '#wac .er{color:#ff8a80;font-size:13px;margin:0 0 12px;display:none}#wac .er.on{display:block}' +
     '#wac .ml{background:transparent;color:#fff;border:1px solid #3a3a40!important}#wac .cl{background:transparent;color:#8A8F94;font-weight:500}';
 
-  var box, chk, go, ml, er, waText = '', busy = false;
+  var box, chk, go, ml, er, waText = '', busy = false, attempt = 0;
   function build() {
     var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
     box = document.createElement('div'); box.id = 'wac';
@@ -55,26 +55,28 @@
     box.querySelector('.cx').textContent = T.c;
     chk = box.querySelector('#wac-c'); go = box.querySelector('.go'); ml = box.querySelector('.ml2'); er = box.querySelector('.er'); er.textContent = T.err;
     go.textContent = T.wa; ml.textContent = T.mail; box.querySelector('.cl').textContent = T.x;
-    chk.addEventListener('change', function () { go.setAttribute('aria-disabled', chk.checked ? 'false' : 'true'); });
+    chk.addEventListener('change', function () { if (busy) { attempt++; busy = false; } go.setAttribute('aria-disabled', chk.checked ? 'false' : 'true'); });
+    ml.addEventListener('click', function () { close(); });
     go.addEventListener('click', function () {
       if (!chk.checked || busy) return;
-      busy = true; er.classList.remove('on');
+      busy = true; er.classList.remove('on'); var my = ++attempt;
       var id = (self.crypto && crypto.randomUUID) ? crypto.randomUUID() : '';
       fetch(LOG, { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: id, version: VERSION, lang: sk ? 'sk' : 'en', page: location.pathname.slice(0, 120) }) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function () {
+          if (my !== attempt || !chk.checked || !box.classList.contains('on')) return;
           var t = (waText ? waText + ' ' : '') + T.line + id + ')';
-          close(); busy = false;
+          close();
           location.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
         })
-        .catch(function () { busy = false; er.classList.add('on'); });
+        .catch(function () { if (my !== attempt) return; busy = false; er.classList.add('on'); });
     });
     box.querySelector('.cl').addEventListener('click', close);
     box.addEventListener('click', function (e) { if (e.target === box) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
-  function close() { box.classList.remove('on'); }
+  function close() { attempt++; busy = false; box.classList.remove('on'); }
   function open(a) {
     if (!box) build();
     waText = decodeURIComponent(a.getAttribute('data-wa') || '');
