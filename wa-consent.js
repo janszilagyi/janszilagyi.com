@@ -1,5 +1,7 @@
-/* WhatsApp – výslovný súhlas pred prenosom (čl. 49 ods. 1 písm. a) GDPR). Ján 9. 12. 2026. */
+/* WhatsApp – výslovný súhlas pred prenosom (čl. 49 ods. 1 písm. a) GDPR). Ján 9. 12. 2026.
+   Odkazy v HTML vedú na e-mail (data-wa = predvyplnený text); WhatsApp sa otvorí až po zaznamenanom súhlase. */
 (function () {
+  var NUM = '971586023655', VERSION = 'wa-2026-12-09', LOG = 'https://wa-consent.studio-7a9.workers.dev/';
   var sk = (document.documentElement.lang || '').toLowerCase().indexOf('sk') === 0;
   var T = sk ? {
     h: 'Skôr než otvoríš WhatsApp',
@@ -9,7 +11,8 @@
     wa: 'Pokračovať na WhatsApp',
     mail: 'Napísať e-mailom',
     x: 'Zavrieť',
-    line: '(Súhlasím s prenosom cez WhatsApp do USA podľa Zásad ochrany osobných údajov.)',
+    line: '(Súhlasím s prenosom cez WhatsApp do USA podľa Zásad ochrany osobných údajov. ID súhlasu: ',
+    err: 'Súhlas sa nepodarilo zaznamenať, preto WhatsApp neotvárame. Skús to znova alebo nám napíš e-mailom.',
     subj: 'Správa z webu',
     priv: '/privacy/#sk'
   } : {
@@ -20,7 +23,8 @@
     wa: 'Continue to WhatsApp',
     mail: 'Send an e-mail',
     x: 'Close',
-    line: '(I consent to the transfer via WhatsApp to the USA under the Privacy policy.)',
+    line: '(I consent to the transfer via WhatsApp to the USA under the Privacy policy. Consent ID: ',
+    err: 'We could not record your consent, so WhatsApp was not opened. Please try again or e-mail us.',
     subj: 'Message from the website',
     priv: '/privacy/'
   };
@@ -33,43 +37,54 @@
     '#wac input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:#00E5CC}' +
     '#wac .bt{display:grid;gap:10px}#wac .bt a,#wac .bt button{display:block;text-align:center;border-radius:10px;padding:13px 14px;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:0}' +
     '#wac .go{background:#00E5CC;color:#04201D}#wac .go[aria-disabled=true]{opacity:.35;pointer-events:none}' +
+    '#wac .er{color:#ff8a80;font-size:13px;margin:0 0 12px;display:none}#wac .er.on{display:block}' +
     '#wac .ml{background:transparent;color:#fff;border:1px solid #3a3a40!important}#wac .cl{background:transparent;color:#8A8F94;font-weight:500}';
 
-  var box, chk, go, ml;
+  var box, chk, go, ml, er, waText = '', busy = false;
   function build() {
     var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
     box = document.createElement('div'); box.id = 'wac';
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'wac-h');
     box.innerHTML = '<div class="bx"><h3 id="wac-h"></h3><p class="tx"></p><p><a class="pv" target="_blank" rel="noopener"></a></p>' +
-      '<label><input type="checkbox" id="wac-c"><span class="cx"></span></label>' +
-      '<div class="bt"><a class="go" target="_blank" rel="noopener" aria-disabled="true"></a><a class="ml ml2"></a><button type="button" class="cl"></button></div></div>';
+      '<label><input type="checkbox" id="wac-c"><span class="cx"></span></label><p class="er" role="alert"></p>' +
+      '<div class="bt"><button type="button" class="go" aria-disabled="true"></button><a class="ml ml2"></a><button type="button" class="cl"></button></div></div>';
     document.body.appendChild(box);
     box.querySelector('h3').textContent = T.h;
     box.querySelector('.tx').textContent = T.p;
     var pv = box.querySelector('.pv'); pv.textContent = T.more; pv.href = T.priv;
     box.querySelector('.cx').textContent = T.c;
-    chk = box.querySelector('#wac-c'); go = box.querySelector('.go'); ml = box.querySelector('.ml2');
+    chk = box.querySelector('#wac-c'); go = box.querySelector('.go'); ml = box.querySelector('.ml2'); er = box.querySelector('.er'); er.textContent = T.err;
     go.textContent = T.wa; ml.textContent = T.mail; box.querySelector('.cl').textContent = T.x;
     chk.addEventListener('change', function () { go.setAttribute('aria-disabled', chk.checked ? 'false' : 'true'); });
-    go.addEventListener('click', function (e) { if (!chk.checked) { e.preventDefault(); return; } setTimeout(close, 300); });
+    go.addEventListener('click', function () {
+      if (!chk.checked || busy) return;
+      busy = true; er.classList.remove('on');
+      var id = (self.crypto && crypto.randomUUID) ? crypto.randomUUID() : '';
+      fetch(LOG, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: id, version: VERSION, lang: sk ? 'sk' : 'en', page: location.pathname.slice(0, 120) }) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function () {
+          var t = (waText ? waText + ' ' : '') + T.line + id + ')';
+          close(); busy = false;
+          location.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
+        })
+        .catch(function () { busy = false; er.classList.add('on'); });
+    });
     box.querySelector('.cl').addEventListener('click', close);
     box.addEventListener('click', function (e) { if (e.target === box) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
   function close() { box.classList.remove('on'); }
-  function open(href) {
+  function open(a) {
     if (!box) build();
-    var u; try { u = new URL(href); } catch (e) { return; }
-    var msg = u.searchParams.get('text') || '';
-    u.searchParams.set('text', (msg ? msg + ' ' : '') + T.line);
-    go.href = u.toString();
-    ml.href = 'mailto:jan@janszilagyi.com?subject=' + encodeURIComponent(T.subj) + (msg ? '&body=' + encodeURIComponent(msg) : '');
-    chk.checked = false; go.setAttribute('aria-disabled', 'true');
+    waText = decodeURIComponent(a.getAttribute('data-wa') || '');
+    ml.href = a.getAttribute('href');
+    chk.checked = false; go.setAttribute('aria-disabled', 'true'); er.classList.remove('on');
     box.classList.add('on'); chk.focus();
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+    var a = e.target.closest && e.target.closest('a[data-wa]');
     if (!a || (box && box.contains(a))) return;
-    e.preventDefault(); open(a.href);
+    e.preventDefault(); open(a);
   }, true);
 })();
