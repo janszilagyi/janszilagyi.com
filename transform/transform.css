@@ -369,3 +369,13 @@ html.cur-on .sticky-cta,html.cur-on .btn{cursor:none}
 .closing h2 .big{font-size:1.45em;line-height:1.12}
 .closing h2 .hl{font-style:normal;color:var(--accent)}
 .closing .cta-note{margin-top:18px!important}
+
+/* Ceny (13. 12. 2026): zoznam v karte plánu vždy v jednom stĺpci */
+.plan .list{grid-template-columns:1fr}
+.free .small{margin-left:auto !important;margin-right:auto !important;text-align:center;max-width:none}
+@media (min-width:900px){#ceny .plans{grid-template-columns:repeat(3,1fr)}}
+#ceny .plan{position:relative}
+#ceny .plan.featured{border:2px solid var(--accent);background:rgba(0,229,204,.1);box-shadow:0 0 28px rgba(0,229,204,.25)}
+#ceny .badge{position:absolute;top:-13px;left:22px;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+#ceny .plans{gap:26px 18px}
+.free .small{max-width:640px}
